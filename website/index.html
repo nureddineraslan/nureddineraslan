@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BalticWay — Vilnius'ta Bolt & Uber Araç Kiralama, Transfer ve Oturum Hizmetleri</title>
+  <meta name="description" content="Vilnius ve Litvanya genelinde Bolt / Uber için taksi kiralama, leasing, rent a car, havalimanı karşılama, turlar, Litvanya oturum kartı, Avrupa çalışma izni ve Code 95 hizmetleri." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <!-- SVG ikon seti -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5M3 12h18"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 16l20-7-3-2-7 2-5-5-2 1 3 5-4 1-2-2-1 1 2 4z"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M14 10h4M14 14h3"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  </svg>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="BalticWay">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">Baltic<b>Way</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#services" data-i18n="nav.services">Hizmetler</a>
+        <a href="#drivers" data-i18n="nav.drivers">Bolt & Uber</a>
+        <a href="#transfer" data-i18n="nav.transfer">Transfer & Tur</a>
+        <a href="#immigration" data-i18n="nav.immigration">Oturum & Çalışma</a>
+        <a href="#faq" data-i18n="nav.faq">SSS</a>
+        <a href="#contact" class="nav__cta-mobile" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Dil">
+          <button class="lang__btn is-active" data-lang="tr">TR</button>
+          <button class="lang__btn" data-lang="en">EN</button>
+        </div>
+        <a href="#contact" class="btn btn--primary btn--sm nav__cta" data-i18n="nav.cta">Teklif Al</a>
+        <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="grid-lines"></div>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <span class="pill"><span class="pill__dot"></span><span data-i18n="hero.badge">Vilnius · Litvanya · Avrupa</span></span>
+          <h1 class="hero__title">
+            <span data-i18n="hero.title1">Yolunuz Avrupa'ya,</span><br />
+            <span class="gradient-text" data-i18n="hero.title2">direksiyonunuz bizde.</span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">Bolt & Uber için hazır araç kiralama, leasing ve rent a car'dan havalimanı karşılamaya; Litvanya oturum kartından Avrupa'da çalışma iznine ve Code 95 belgesine kadar — tek adres, tek muhatap.</p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--primary btn--lg"><span data-i18n="hero.cta1">Ücretsiz Danışmanlık</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a href="#services" class="btn btn--ghost btn--lg" data-i18n="hero.cta2">Hizmetleri İncele</a>
+          </div>
+          <ul class="hero__trust">
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t1">Bolt & Uber'e uygun araçlar</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t2">Türkçe · English · Русский destek</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t3">Şeffaf fiyat, gizli ücret yok</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="card-float card-float--main glass">
+            <div class="cf__head">
+              <span class="cf__tag" data-i18n="hero.card.tag">Haftalık Kiralama</span>
+              <span class="cf__status"><i></i><span data-i18n="hero.card.status">Hazır</span></span>
+            </div>
+            <div class="cf__car">
+              <svg viewBox="0 0 320 120" class="car-svg">
+                <defs>
+                  <linearGradient id="carBody" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+                </defs>
+                <ellipse cx="160" cy="108" rx="140" ry="8" fill="#000" opacity=".35"/>
+                <path d="M20 82c0-10 6-16 18-18l42-8 34-26c8-6 16-8 26-8h70c12 0 20 4 28 12l26 24 34 6c12 2 18 8 18 18v10c0 4-3 6-6 6H26c-4 0-6-2-6-6z" fill="url(#carBody)"/>
+                <path d="M122 34c6-5 12-6 20-6h28v30h-78zM180 28h22c9 0 14 3 20 9l20 21h-62z" fill="#0b0f1a" opacity=".82"/>
+                <rect x="140" y="66" width="44" height="4" rx="2" fill="#0b0f1a" opacity=".3"/>
+                <circle cx="80" cy="96" r="20" fill="#0b0f1a"/><circle cx="80" cy="96" r="9" fill="#9aa4b8"/>
+                <circle cx="246" cy="96" r="20" fill="#0b0f1a"/><circle cx="246" cy="96" r="9" fill="#9aa4b8"/>
+                <rect x="286" y="70" width="14" height="6" rx="3" fill="#fff" opacity=".9"/>
+                <rect x="150" y="12" width="30" height="10" rx="3" fill="#0b0f1a"/><text x="165" y="20" font-size="7" font-weight="700" fill="#ffd23f" text-anchor="middle" font-family="sans-serif">TAXI</text>
+              </svg>
+            </div>
+            <div class="cf__row">
+              <div><small data-i18n="hero.card.model">Model</small><b>Toyota Prius+</b></div>
+              <div><small data-i18n="hero.card.fuel">Yakıt</small><b>Hybrid</b></div>
+              <div><small data-i18n="hero.card.price">Haftalık</small><b>€180</b></div>
+            </div>
+          </div>
+          <div class="card-float card-float--a glass">
+            <span class="cf-ico"><svg class="ico"><use href="#i-id"/></svg></span>
+            <div><b data-i18n="hero.fa.title">Oturum Kartı</b><small data-i18n="hero.fa.sub">Başvuru takibi</small></div>
+          </div>
+          <div class="card-float card-float--b glass">
+            <span class="cf-ico cf-ico--green"><svg class="ico"><use href="#i-plane"/></svg></span>
+            <div><b>VNO → Vilnius</b><small data-i18n="hero.fb.sub">Karşılama 24/7</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><b>8</b><span data-i18n="stats.s1">farklı hizmet alanı</span></div>
+          <div class="stat"><b>24/7</b><span data-i18n="stats.s2">havalimanı karşılama</span></div>
+          <div class="stat"><b>3</b><span data-i18n="stats.s3">dilde destek</span></div>
+          <div class="stat"><b>1</b><span data-i18n="stats.s4">muhatap, uçtan uca süreç</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="services.eyebrow">Hizmetlerimiz</span>
+          <h2 data-i18n="services.title">İhtiyacınız olan her şey, tek çatı altında</h2>
+          <p data-i18n="services.lead">Litvanya'ya geldiğiniz ilk günden, yollarda kazanmaya başladığınız güne kadar yanınızdayız.</p>
+        </div>
+
+        <div class="services">
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-car"/></svg></span>
+            <h3 data-i18n="sv.taxi.t">Bolt & Uber Taksi Kiralama</h3>
+            <p data-i18n="sv.taxi.d">Platformlara kayıtlı, sigortalı ve muayeneli araçlar. Haftalık ödeme, hemen çalışmaya başlayın.</p>
+            <a href="#drivers" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-key"/></svg></span>
+            <h3 data-i18n="sv.lease.t">Leasing</h3>
+            <p data-i18n="sv.lease.d">Kirala-sahip ol modeliyle düzenli ödemelerle aracın sahibi olun. Esnek vade seçenekleri.</p>
+            <a href="#drivers" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-euro"/></svg></span>
+            <h3 data-i18n="sv.rent.t">Rent a Car</h3>
+            <p data-i18n="sv.rent.d">Günlük, haftalık ve aylık bireysel araç kiralama. Ekonomik, konfor ve geniş aile araçları.</p>
+            <a href="#contact" class="service__link"><span data-i18n="common.book">Rezervasyon</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-plane"/></svg></span>
+            <h3 data-i18n="sv.airport.t">Havalimanı Karşılama</h3>
+            <p data-i18n="sv.airport.d">Vilnius (VNO), Kaunas (KUN) ve Riga havalimanlarından isim tabelasıyla karşılama ve transfer.</p>
+            <a href="#transfer" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-map"/></svg></span>
+            <h3 data-i18n="sv.tour.t">Turlar</h3>
+            <p data-i18n="sv.tour.d">Vilnius eski şehir, Trakai Kalesi, Kaunas ve Baltık turları. Özel şoförlü, rehberli seçenekler.</p>
+            <a href="#transfer" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-id"/></svg></span>
+            <h3 data-i18n="sv.trp.t">Litvanya Oturum Kartı</h3>
+            <p data-i18n="sv.trp.d">Geçici oturum izni (TRP) başvurusu, evrak hazırlığı, randevu ve Migris süreç takibi.</p>
+            <a href="#immigration" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-brief"/></svg></span>
+            <h3 data-i18n="sv.work.t">Avrupa'da Çalışma Oturumu</h3>
+            <p data-i18n="sv.work.d">İşçi olarak çalışma izni, işveren eşleştirme ve Avrupa'ya yerleşim sürecinde danışmanlık.</p>
+            <a href="#immigration" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-truck"/></svg></span>
+            <h3 data-i18n="sv.code95.t">Code 95 Belgesi</h3>
+            <p data-i18n="sv.code95.d">Profesyonel sürücüler için Code 95 eğitimi ve sınav sürecinde kayıt, yönlendirme ve evrak desteği.</p>
+            <a href="#immigration" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRIVERS: BOLT & UBER -->
+    <section class="section section--alt" id="drivers">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="drv.eyebrow">Sürücüler İçin</span>
+          <h2 data-i18n="drv.title">Bolt & Uber'de bu hafta kazanmaya başlayın</h2>
+          <p data-i18n="drv.lead">Aracınızı seçin, evrakları biz halledelim. İhtiyacınıza uygun planı seçin.</p>
+        </div>
+
+        <div class="plans">
+          <div class="plan reveal">
+            <div class="plan__head">
+              <h3 data-i18n="plan.rent.t">Taksi Kiralama</h3>
+              <p data-i18n="plan.rent.d">Kısa vadeli, esnek</p>
+            </div>
+            <div class="plan__price"><small data-i18n="plan.from">başlangıç</small><b>€180</b><span data-i18n="plan.week">/ hafta</span></div>
+            <ul class="plan__list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f1">Bolt & Uber'e kayıtlı araç</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f2">Kasko & zorunlu sigorta dahil</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f3">Bakım ve servis dahil</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f4">Minimum 1 hafta</span></li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-plan="Taksi Kiralama" data-i18n="plan.cta">Başvur</a>
+          </div>
+
+          <div class="plan plan--featured reveal">
+            <span class="plan__badge" data-i18n="plan.popular">En Popüler</span>
+            <div class="plan__head">
+              <h3 data-i18n="plan.lease.t">Leasing (Kirala-Sahip Ol)</h3>
+              <p data-i18n="plan.lease.d">Ödedikçe aracın sizin olsun</p>
+            </div>
+            <div class="plan__price"><small data-i18n="plan.from">başlangıç</small><b>€220</b><span data-i18n="plan.week">/ hafta</span></div>
+            <ul class="plan__list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f1">Vade sonunda araç sizin</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f2">12 – 36 ay esnek vade</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f3">Düşük peşinat seçenekleri</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f4">Taksi lisansı & platform kaydı desteği</span></li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block" data-plan="Leasing" data-i18n="plan.cta">Başvur</a>
+          </div>
+
+          <div class="plan reveal">
+            <div class="plan__head">
+              <h3 data-i18n="plan.car.t">Rent a Car</h3>
+              <p data-i18n="plan.car.d">Bireysel kullanım</p>
+            </div>
+            <div class="plan__price"><small data-i18n="plan.from">başlangıç</small><b>€29</b><span data-i18n="plan.day">/ gün</span></div>
+            <ul class="plan__list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f1">Günlük / haftalık / aylık</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f2">Havalimanına teslim</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f3">Sınırsız kilometre seçeneği</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f4">Baltık ülkelerine geçiş izni</span></li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-plan="Rent a Car" data-i18n="plan.cta2">Rezervasyon Yap</a>
+          </div>
+        </div>
+
+        <div class="reqs reveal">
+          <div class="reqs__text">
+            <h3 data-i18n="req.title">Sürücü olmak için gerekenler</h3>
+            <p data-i18n="req.lead">Eksik evrakınız mı var? Sorun değil — süreçte size adım adım rehberlik ediyoruz.</p>
+          </div>
+          <ul class="reqs__list">
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r1">Geçerli sürücü belgesi (B sınıfı)</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r2">Pasaport veya kimlik kartı</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r3">Litvanya oturum izni / çalışma hakkı</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r4">Sabıka kaydı belgesi</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSFER & TOURS -->
+    <section class="section" id="transfer">
+      <div class="container split">
+        <div class="split__media reveal" aria-hidden="true">
+          <div class="route glass">
+            <div class="route__line"></div>
+            <div class="route__stop"><span class="dot dot--start"></span><div><b data-i18n="tr.stop1">Vilnius Havalimanı (VNO)</b><small data-i18n="tr.stop1s">İsim tabelasıyla karşılama</small></div></div>
+            <div class="route__stop"><span class="dot"></span><div><b data-i18n="tr.stop2">Otel / Konaklama</b><small data-i18n="tr.stop2s">Bagaj yardımı</small></div></div>
+            <div class="route__stop"><span class="dot"></span><div><b data-i18n="tr.stop3">Trakai Kalesi</b><small data-i18n="tr.stop3s">Yarım günlük tur</small></div></div>
+            <div class="route__stop"><span class="dot dot--end"></span><div><b data-i18n="tr.stop4">Vilnius Eski Şehir</b><small data-i18n="tr.stop4s">UNESCO mirası</small></div></div>
+          </div>
+        </div>
+        <div class="split__content reveal">
+          <span class="eyebrow" data-i18n="tr.eyebrow">Transfer & Turlar</span>
+          <h2 data-i18n="tr.title">Uçaktan iner inmez sizi karşılıyoruz</h2>
+          <p data-i18n="tr.lead">Uçuşunuzu takip ediyor, gecikmelerde ekstra ücret almadan bekliyoruz. Ardından Litvanya'nın en güzel noktalarını özel şoförlü araçla keşfedin.</p>
+          <ul class="features">
+            <li><span class="features__ico"><svg class="ico"><use href="#i-clock"/></svg></span><div><b data-i18n="tr.f1t">7/24 Karşılama</b><p data-i18n="tr.f1d">Gece uçuşları dahil, uçuş takibi ile.</p></div></li>
+            <li><span class="features__ico"><svg class="ico"><use href="#i-globe"/></svg></span><div><b data-i18n="tr.f2t">Şehirlerarası & Baltık</b><p data-i18n="tr.f2d">Kaunas, Riga, Tallinn ve Varşova transferleri.</p></div></li>
+            <li><span class="features__ico"><svg class="ico"><use href="#i-map"/></svg></span><div><b data-i18n="tr.f3t">Rehberli Turlar</b><p data-i18n="tr.f3d">Trakai, Kernavė, Kaunas, Haçlar Tepesi ve daha fazlası.</p></div></li>
+          </ul>
+          <a href="#contact" class="btn btn--primary" data-plan="Havalimanı Transfer / Tur"><span data-i18n="tr.cta">Transfer Ayırt</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMMIGRATION -->
+    <section class="section section--alt" id="immigration">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="im.eyebrow">Oturum, Çalışma İzni & Code 95</span>
+          <h2 data-i18n="im.title">Avrupa'ya yerleşiminizi adım adım planlıyoruz</h2>
+          <p data-i18n="im.lead">Litvanya oturum kartı ile Schengen bölgesinde yaşama ve çalışma yolunu açın. Evrak, randevu ve takip — hepsi bizde.</p>
+        </div>
+
+        <div class="im-cards">
+          <div class="im-card reveal">
+            <span class="im-card__num">01</span>
+            <span class="service__ico"><svg class="ico"><use href="#i-id"/></svg></span>
+            <h3 data-i18n="im.c1t">Litvanya Oturum Kartı (TRP)</h3>
+            <ul>
+              <li data-i18n="im.c1l1">Çalışma, şirket kurma ve aile birleşimi temelli başvurular</li>
+              <li data-i18n="im.c1l2">Migris sistemine başvuru ve randevu</li>
+              <li data-i18n="im.c1l3">Konaklama adresi ve evrak tercümesi desteği</li>
+              <li data-i18n="im.c1l4">Kart yenileme ve kalıcı oturuma geçiş</li>
+            </ul>
+          </div>
+          <div class="im-card reveal">
+            <span class="im-card__num">02</span>
+            <span class="service__ico"><svg class="ico"><use href="#i-brief"/></svg></span>
+            <h3 data-i18n="im.c2t">Avrupa'da İşçi Olarak Çalışma</h3>
+            <ul>
+              <li data-i18n="im.c2l1">Lojistik, inşaat, üretim ve sürücülük sektörleri</li>
+              <li data-i18n="im.c2l2">İşveren eşleştirme ve iş sözleşmesi</li>
+              <li data-i18n="im.c2l3">Ulusal vize (D) ve çalışma izni başvurusu</li>
+              <li data-i18n="im.c2l4">Varış sonrası uyum ve konaklama desteği</li>
+            </ul>
+          </div>
+          <div class="im-card reveal">
+            <span class="im-card__num">03</span>
+            <span class="service__ico"><svg class="ico"><use href="#i-truck"/></svg></span>
+            <h3 data-i18n="im.c3t">Code 95 (Profesyonel Sürücü)</h3>
+            <ul>
+              <li data-i18n="im.c3l1">C / CE / D sınıfı sürücüler için</li>
+              <li data-i18n="im.c3l2">Eğitim kursu kaydı ve sınav takibi</li>
+              <li data-i18n="im.c3l3">Ehliyet denkliği / değişimi yönlendirmesi</li>
+              <li data-i18n="im.c3l4">Tır ve otobüs şoförlüğü iş fırsatları</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="steps reveal">
+          <h3 class="steps__title" data-i18n="st.title">Süreç nasıl işliyor?</h3>
+          <ol class="steps__list">
+            <li><span>1</span><b data-i18n="st.s1t">Ücretsiz Görüşme</b><p data-i18n="st.s1d">Durumunuzu ve hedefinizi dinliyoruz.</p></li>
+            <li><span>2</span><b data-i18n="st.s2t">Yol Haritası</b><p data-i18n="st.s2d">Size özel plan, süre ve maliyet çıkarıyoruz.</p></li>
+            <li><span>3</span><b data-i18n="st.s3t">Evrak & Başvuru</b><p data-i18n="st.s3d">Belgeleri hazırlıyor, başvuruyu yapıyoruz.</p></li>
+            <li><span>4</span><b data-i18n="st.s4t">Takip & Varış</b><p data-i18n="st.s4d">Sonuçlanana kadar takip, varışta karşılama.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="why.eyebrow">Neden Biz?</span>
+          <h2 data-i18n="why.title">Güven, hız ve tek muhatap</h2>
+        </div>
+        <div class="why">
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-shield"/></svg></span><h3 data-i18n="why.w1t">Yasal & Şeffaf</h3><p data-i18n="why.w1d">Tüm sözleşmeler yazılı, tüm ücretler baştan net.</p></div>
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-chat"/></svg></span><h3 data-i18n="why.w2t">Kendi Dilinizde</h3><p data-i18n="why.w2d">Türkçe, İngilizce ve Rusça birebir iletişim.</p></div>
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-clock"/></svg></span><h3 data-i18n="why.w3t">Hızlı Dönüş</h3><p data-i18n="why.w3d">WhatsApp üzerinden aynı gün yanıt.</p></div>
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-pin"/></svg></span><h3 data-i18n="why.w4t">Yerel Ofis</h3><p data-i18n="why.w4d">Vilnius'ta yüz yüze görüşme imkânı.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="faq.eyebrow">Sıkça Sorulan Sorular</span>
+          <h2 data-i18n="faq.title">Aklınızdaki sorular</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item reveal"><summary data-i18n="faq.q1">Bolt / Uber'de çalışmak için kendi aracım olmalı mı?</summary><p data-i18n="faq.a1">Hayır. Platformlara uygun, sigortalı araçlarımızı haftalık kiralayabilir veya leasing ile zamanla sahibi olabilirsiniz.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q2">Litvanya oturum kartı ne kadar sürede çıkar?</summary><p data-i18n="faq.a2">Süre başvuru türüne ve Migris yoğunluğuna göre değişir. Görüşmede size güncel ve gerçekçi bir takvim sunuyoruz.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q3">Litvanya oturumu ile diğer AB ülkelerinde çalışabilir miyim?</summary><p data-i18n="faq.a3">Litvanya oturum kartı Schengen bölgesinde seyahat hakkı verir; başka bir ülkede çalışmak için genellikle o ülkenin kurallarına göre ayrı izin gerekir. Size uygun yolu birlikte planlıyoruz.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q4">Code 95 nedir, kimler almalı?</summary><p data-i18n="faq.a4">Code 95, AB'de ticari amaçla kamyon (C/CE) veya otobüs (D) kullanan profesyonel sürücüler için zorunlu mesleki yeterlilik belgesidir.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q5">Havalimanı karşılamada uçuşum gecikirse ne olur?</summary><p data-i18n="faq.a5">Uçuşunuzu canlı takip ediyoruz; gecikmelerde şoförümüz ek ücret almadan sizi bekler.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q6">Ödemeyi nasıl yapabilirim?</summary><p data-i18n="faq.a6">Banka havalesi, kart veya nakit ile ödeme yapabilirsiniz. Tüm ödemeler için fatura/makbuz düzenlenir.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact glass reveal">
+          <div class="contact__info">
+            <span class="eyebrow" data-i18n="ct.eyebrow">İletişim</span>
+            <h2 data-i18n="ct.title">Hadi başlayalım</h2>
+            <p data-i18n="ct.lead">Formu doldurun, WhatsApp üzerinden en kısa sürede size dönelim. Ya da doğrudan arayın.</p>
+            <ul class="contact__list">
+              <li><span class="features__ico"><svg class="ico"><use href="#i-phone"/></svg></span><a href="tel:+37060000000">+370 600 00000</a></li>
+              <li><span class="features__ico"><svg class="ico"><use href="#i-wa"/></svg></span><a href="https://wa.me/37060000000" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><span class="features__ico"><svg class="ico"><use href="#i-mail"/></svg></span><a href="mailto:info@example.com">info@example.com</a></li>
+              <li><span class="features__ico"><svg class="ico"><use href="#i-pin"/></svg></span><span>Vilnius, Lietuva</span></li>
+            </ul>
+          </div>
+          <form class="form" id="contactForm" novalidate>
+            <div class="form__row">
+              <label><span data-i18n="ct.name">Ad Soyad</span><input type="text" name="name" required autocomplete="name" /></label>
+              <label><span data-i18n="ct.phone">Telefon / WhatsApp</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+370 ..." /></label>
+            </div>
+            <label><span data-i18n="ct.service">Hizmet</span>
+              <select name="service" id="serviceSelect">
+                <option data-i18n="sv.taxi.t">Bolt & Uber Taksi Kiralama</option>
+                <option data-i18n="sv.lease.t">Leasing</option>
+                <option data-i18n="sv.rent.t">Rent a Car</option>
+                <option data-i18n="sv.airport.t">Havalimanı Karşılama</option>
+                <option data-i18n="sv.tour.t">Turlar</option>
+                <option data-i18n="sv.trp.t">Litvanya Oturum Kartı</option>
+                <option data-i18n="sv.work.t">Avrupa'da Çalışma Oturumu</option>
+                <option data-i18n="sv.code95.t">Code 95 Belgesi</option>
+              </select>
+            </label>
+            <label><span data-i18n="ct.msg">Mesajınız</span><textarea name="message" rows="4"></textarea></label>
+            <button type="submit" class="btn btn--primary btn--block btn--lg"><svg class="ico"><use href="#i-wa"/></svg><span data-i18n="ct.send">WhatsApp ile Gönder</span></button>
+            <p class="form__note" id="formNote" data-i18n="ct.note">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#top" class="logo"><span class="logo__mark">B</span><span class="logo__text">Baltic<b>Way</b></span></a>
+        <p class="footer__tag" data-i18n="ft.tag">Vilnius merkezli mobilite ve yerleşim danışmanlığı.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4 data-i18n="ft.services">Hizmetler</h4>
+          <a href="#drivers" data-i18n="sv.taxi.t">Bolt & Uber Taksi Kiralama</a>
+          <a href="#drivers" data-i18n="sv.lease.t">Leasing</a>
+          <a href="#transfer" data-i18n="sv.airport.t">Havalimanı Karşılama</a>
+          <a href="#immigration" data-i18n="sv.trp.t">Litvanya Oturum Kartı</a>
+        </div>
+        <div>
+          <h4 data-i18n="ft.company">Kurumsal</h4>
+          <a href="#why" data-i18n="why.eyebrow">Neden Biz?</a>
+          <a href="#faq" data-i18n="nav.faq">SSS</a>
+          <a href="#contact" data-i18n="nav.contact">İletişim</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> BalticWay. <span data-i18n="ft.rights">Tüm hakları saklıdır.</span></span>
+      <span class="footer__disc" data-i18n="ft.disc">Bolt ve Uber, ilgili şirketlerin tescilli markalarıdır; bu site ile resmi bir bağlantıları yoktur.</span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/37060000000" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+
+  <script src="assets/i18n.js"></script>
+  <script src="assets/main.js"></script>
+</body>
+</html>
