@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BalticWay — Vilnius'ta Bolt & Uber Araç Kiralama, Transfer ve Oturum Hizmetleri</title>
+  <meta name="description" content="Vilnius ve Litvanya genelinde Bolt / Uber için taksi kiralama, leasing, rent a car, havalimanı karşılama, turlar, Litvanya oturum kartı, Avrupa çalışma izni ve Code 95 hizmetleri." />
+  <meta name="theme-color" content="#0b0f1a" />
+  <link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjZmZjODNkIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmY5ZjFjIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTYiIGZpbGw9InVybCgjZykiLz48dGV4dCB4PSIzMiIgeT0iNDQiIGZvbnQtZmFtaWx5PSJBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNiIgZm9udC13ZWlnaHQ9IjgwMCIgZmlsbD0iIzFhMTIwMyIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QjwvdGV4dD48L3N2Zz4K" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+:root {
+  --bg: #0b0f1a;
+  --bg-2: #10162a;
+  --surface: rgba(255, 255, 255, 0.04);
+  --surface-2: rgba(255, 255, 255, 0.07);
+  --border: rgba(255, 255, 255, 0.09);
+  --text: #eef1f8;
+  --muted: #9aa4b8;
+  --accent: #ffc83d;
+  --accent-2: #ff9f1c;
+  --green: #34d399;
+  --radius: 20px;
+  --radius-sm: 12px;
+  --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
+  --container: 1200px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; }
+a { color: inherit; text-decoration: none; }
+h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 .5em; letter-spacing: -0.02em; }
+p { margin: 0 0 1em; }
+ul, ol { margin: 0; padding: 0; list-style: none; }
+
+.container { width: min(var(--container), 100% - 40px); margin-inline: auto; }
+.container--narrow { --container: 820px; }
+
+.ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  padding: 13px 22px; border-radius: 999px; font-weight: 700; font-size: 15px;
+  border: 1px solid transparent; cursor: pointer; font-family: inherit;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn--primary {
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #1a1203;
+  box-shadow: 0 10px 30px -10px rgba(255, 176, 40, .7);
+}
+.btn--primary:hover { box-shadow: 0 16px 40px -12px rgba(255, 176, 40, .9); }
+.btn--ghost { background: var(--surface); border-color: var(--border); color: var(--text); }
+.btn--ghost:hover { background: var(--surface-2); border-color: rgba(255,255,255,.2); }
+.btn--sm { padding: 9px 18px; font-size: 14px; }
+.btn--lg { padding: 16px 28px; font-size: 16px; }
+.btn--block { width: 100%; }
+
+/* ---------- Nav ---------- */
+.nav {
+  position: fixed; inset: 0 0 auto; z-index: 50;
+  transition: background .3s, border-color .3s, backdrop-filter .3s;
+  border-bottom: 1px solid transparent;
+}
+.nav.is-scrolled { background: rgba(11, 15, 26, .78); backdrop-filter: blur(16px); border-color: var(--border); }
+.nav__inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; }
+.logo__mark {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1a1203; font-weight: 800;
+}
+.logo__text b { color: var(--accent); font-weight: 800; }
+.nav__links { display: flex; gap: 30px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.nav__links a { transition: color .2s; }
+.nav__links a:hover { color: var(--text); }
+.nav__cta-mobile { display: none; }
+.nav__actions { display: flex; align-items: center; gap: 12px; }
+.lang { display: flex; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 3px; }
+.lang__btn {
+  background: none; border: 0; color: var(--muted); font: inherit; font-size: 13px; font-weight: 700;
+  padding: 6px 11px; border-radius: 999px; cursor: pointer;
+}
+.lang__btn.is-active { background: var(--surface-2); color: var(--text); }
+.burger { display: none; background: none; border: 0; width: 40px; height: 40px; padding: 8px; cursor: pointer; }
+.burger span { display: block; height: 2px; background: var(--text); margin: 5px 0; border-radius: 2px; transition: .3s; }
+.burger.is-open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.burger.is-open span:nth-child(2) { opacity: 0; }
+.burger.is-open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Hero ---------- */
+.hero { position: relative; padding: 150px 0 60px; overflow: hidden; }
+.hero__bg { position: absolute; inset: 0; z-index: -1; }
+.blob { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .5; }
+.blob--1 { width: 520px; height: 520px; background: #ff9f1c; top: -160px; right: -120px; opacity: .28; animation: float 14s ease-in-out infinite; }
+.blob--2 { width: 480px; height: 480px; background: #4f46e5; bottom: -200px; left: -160px; opacity: .3; animation: float 18s ease-in-out infinite reverse; }
+.grid-lines {
+  position: absolute; inset: 0;
+  background-image: linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 50% 30%, #000 30%, transparent 75%);
+}
+@keyframes float { 0%,100% { transform: translate(0,0); } 50% { transform: translate(30px, 40px); } }
+
+.hero__inner { display: grid; grid-template-columns: 1.1fr .9fr; gap: 60px; align-items: center; }
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-radius: 999px;
+  background: var(--surface); border: 1px solid var(--border); font-size: 13px; font-weight: 600; color: var(--muted);
+}
+.pill__dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(52,211,153,.18); }
+.hero__title { font-size: clamp(40px, 6vw, 68px); font-weight: 800; margin: 22px 0 20px; }
+.gradient-text { background: linear-gradient(90deg, var(--accent), var(--accent-2) 60%, #ff6b6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero__lead { font-size: 18px; color: var(--muted); max-width: 560px; }
+.hero__ctas { display: flex; flex-wrap: wrap; gap: 14px; margin: 30px 0 28px; }
+.hero__trust { display: flex; flex-wrap: wrap; gap: 10px 24px; font-size: 14px; color: var(--muted); }
+.hero__trust li { display: flex; align-items: center; gap: 8px; }
+.hero__trust .ico { color: var(--green); width: 18px; height: 18px; }
+
+.glass { background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid var(--border); backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+.hero__visual { position: relative; height: 460px; }
+.card-float { position: absolute; border-radius: var(--radius); }
+.card-float--main { inset: 70px 20px auto 20px; padding: 24px; animation: bob 7s ease-in-out infinite; }
+.cf__head { display: flex; justify-content: space-between; align-items: center; }
+.cf__tag { font-size: 13px; font-weight: 700; color: var(--accent); background: rgba(255,200,61,.12); padding: 5px 12px; border-radius: 999px; }
+.cf__status { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.cf__status i { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.cf__car { padding: 26px 0 18px; }
+.car-svg { width: 100%; height: auto; }
+.cf__row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; border-top: 1px solid var(--border); padding-top: 16px; }
+.cf__row small { display: block; color: var(--muted); font-size: 12px; }
+.cf__row b { font-size: 15px; }
+.card-float--a, .card-float--b { display: flex; align-items: center; gap: 12px; padding: 14px 18px; }
+.card-float--a { left: -20px; bottom: -40px; animation: bob 6s ease-in-out infinite .8s; }
+.card-float--b { right: -10px; top: -10px; animation: bob 8s ease-in-out infinite 1.5s; }
+.card-float small { display: block; color: var(--muted); font-size: 12px; }
+.card-float b { font-size: 14px; }
+.cf-ico { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: rgba(255,200,61,.14); color: var(--accent); }
+.cf-ico--green { background: rgba(52,211,153,.14); color: var(--green); }
+@keyframes bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+
+.stats {
+  margin-top: 70px; display: grid; grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface);
+}
+.stat { padding: 26px 28px; border-right: 1px solid var(--border); }
+.stat:last-child { border-right: 0; }
+.stat b { display: block; font-size: 34px; font-weight: 800; color: var(--accent); }
+.stat span { color: var(--muted); font-size: 14px; }
+
+/* ---------- Sections ---------- */
+.section { padding: 110px 0; position: relative; }
+.section--alt { background: linear-gradient(180deg, var(--bg-2), var(--bg)); border-block: 1px solid var(--border); }
+.section__head { text-align: center; max-width: 720px; margin: 0 auto 56px; }
+.section__head h2, .split__content h2, .contact h2 { font-size: clamp(30px, 4vw, 46px); font-weight: 800; }
+.section__head p { color: var(--muted); font-size: 17px; }
+.eyebrow {
+  display: inline-block; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em;
+  color: var(--accent); margin-bottom: 14px;
+}
+
+/* Services */
+.services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.service {
+  position: relative; padding: 28px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+  transition: transform .3s ease, border-color .3s, background .3s; overflow: hidden; display: flex; flex-direction: column;
+}
+.service::before {
+  content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(400px circle at var(--mx, 50%) var(--my, 0%), rgba(255,200,61,.12), transparent 40%);
+}
+.service:hover { transform: translateY(-6px); border-color: rgba(255,200,61,.35); }
+.service:hover::before { opacity: 1; }
+.service__ico {
+  display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; margin-bottom: 20px;
+  background: linear-gradient(135deg, rgba(255,200,61,.2), rgba(255,159,28,.08)); color: var(--accent);
+  border: 1px solid rgba(255,200,61,.2);
+}
+.service__ico .ico { width: 24px; height: 24px; }
+.service h3 { font-size: 18px; font-weight: 700; }
+.service p { color: var(--muted); font-size: 14.5px; flex: 1; }
+.service__link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: var(--accent); }
+.service__link .ico { width: 16px; height: 16px; transition: transform .2s; }
+.service__link:hover .ico { transform: translateX(4px); }
+
+/* Plans */
+.plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; align-items: stretch; }
+.plan {
+  position: relative; padding: 34px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border);
+  display: flex; flex-direction: column;
+}
+.plan--featured {
+  background: linear-gradient(165deg, rgba(255,200,61,.14), rgba(255,255,255,.03) 60%);
+  border-color: rgba(255,200,61,.45); transform: scale(1.03); box-shadow: 0 30px 80px -30px rgba(255,176,40,.35);
+}
+.plan__badge {
+  position: absolute; top: -13px; left: 34px; background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #1a1203; font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+}
+.plan__head h3 { font-size: 21px; margin-bottom: 4px; }
+.plan__head p { color: var(--muted); font-size: 14px; }
+.plan__price { display: flex; align-items: baseline; gap: 8px; margin: 10px 0 24px; padding-bottom: 24px; border-bottom: 1px solid var(--border); }
+.plan__price small { color: var(--muted); font-size: 13px; }
+.plan__price b { font-size: 44px; font-weight: 800; letter-spacing: -.03em; }
+.plan__price span { color: var(--muted); }
+.plan__list { display: grid; gap: 12px; margin-bottom: 30px; flex: 1; }
+.plan__list li { display: flex; gap: 10px; font-size: 15px; }
+.plan__list .ico { color: var(--green); margin-top: 3px; width: 18px; height: 18px; }
+
+.reqs {
+  margin-top: 60px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 40px; align-items: center;
+  padding: 36px 40px; border-radius: var(--radius); background: var(--surface); border: 1px dashed rgba(255,255,255,.15);
+}
+.reqs h3 { font-size: 24px; }
+.reqs p { color: var(--muted); margin: 0; }
+.reqs__list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; }
+.reqs__list li { display: flex; gap: 10px; align-items: flex-start; font-size: 15px; }
+.reqs__list .ico { color: var(--accent); width: 18px; height: 18px; margin-top: 3px; }
+
+/* Transfer split */
+.split { display: grid; grid-template-columns: 1fr 1fr; gap: 70px; align-items: center; }
+.split__content > p { color: var(--muted); font-size: 17px; }
+.features { display: grid; gap: 20px; margin: 30px 0 34px; }
+.features li { display: flex; gap: 16px; }
+.features b { display: block; margin-bottom: 2px; }
+.features p { color: var(--muted); font-size: 14.5px; margin: 0; }
+.features__ico {
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0;
+  background: var(--surface-2); border: 1px solid var(--border); color: var(--accent);
+}
+.route { position: relative; padding: 40px 36px; border-radius: 28px; display: grid; gap: 34px; }
+.route__line { position: absolute; left: 47px; top: 52px; bottom: 52px; width: 2px; background: repeating-linear-gradient(to bottom, rgba(255,200,61,.6) 0 8px, transparent 8px 16px); }
+.route__stop { position: relative; display: flex; align-items: center; gap: 22px; }
+.route__stop small { display: block; color: var(--muted); font-size: 13px; }
+.dot { width: 24px; height: 24px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); flex-shrink: 0; position: relative; z-index: 1; }
+.dot--start { background: var(--accent); box-shadow: 0 0 0 6px rgba(255,200,61,.18); }
+.dot--end { border-color: var(--green); background: var(--green); box-shadow: 0 0 0 6px rgba(52,211,153,.18); }
+
+/* Immigration */
+.im-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.im-card { position: relative; padding: 34px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); overflow: hidden; }
+.im-card__num { position: absolute; top: 18px; right: 24px; font-size: 64px; font-weight: 800; color: rgba(255,255,255,.04); line-height: 1; }
+.im-card h3 { font-size: 20px; margin-bottom: 18px; }
+.im-card ul { display: grid; gap: 10px; }
+.im-card li { position: relative; padding-left: 22px; color: var(--muted); font-size: 15px; }
+.im-card li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+
+.steps { margin-top: 64px; }
+.steps__title { text-align: center; font-size: 24px; margin-bottom: 32px; }
+.steps__list { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; position: relative; }
+.steps__list::before { content: ""; position: absolute; top: 24px; left: 12%; right: 12%; height: 2px; background: linear-gradient(90deg, var(--accent), var(--green)); opacity: .35; }
+.steps__list li { text-align: center; position: relative; }
+.steps__list span {
+  display: grid; place-items: center; width: 50px; height: 50px; margin: 0 auto 16px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--accent); font-weight: 800; color: var(--accent); position: relative;
+}
+.steps__list b { display: block; margin-bottom: 4px; }
+.steps__list p { color: var(--muted); font-size: 14px; }
+
+/* Why */
+.why { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.why__item { padding: 28px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--surface); }
+.why__item h3 { font-size: 18px; }
+.why__item p { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+/* FAQ */
+.faq { display: grid; gap: 12px; }
+.faq__item { border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--surface); transition: border-color .2s, background .2s; }
+.faq__item[open] { border-color: rgba(255,200,61,.35); background: var(--surface-2); }
+.faq__item summary {
+  list-style: none; cursor: pointer; padding: 20px 56px 20px 24px; font-weight: 600; position: relative;
+}
+.faq__item summary::-webkit-details-marker { display: none; }
+.faq__item summary::after {
+  content: "+"; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--surface-2); color: var(--accent); font-size: 18px; transition: transform .25s;
+}
+.faq__item[open] summary::after { transform: translateY(-50%) rotate(45deg); }
+.faq__item p { padding: 0 24px 22px; color: var(--muted); margin: 0; }
+
+/* Contact */
+.contact { display: grid; grid-template-columns: .9fr 1.1fr; gap: 50px; padding: 54px; border-radius: 28px; }
+.contact__info > p { color: var(--muted); }
+.contact__list { display: grid; gap: 14px; margin-top: 28px; }
+.contact__list li { display: flex; align-items: center; gap: 14px; font-weight: 600; }
+.contact__list a:hover { color: var(--accent); }
+.form { display: grid; gap: 16px; }
+.form__row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form label { display: grid; gap: 7px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.form input, .form select, .form textarea {
+  width: 100%; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border);
+  background: rgba(0,0,0,.25); color: var(--text); font: inherit; font-size: 15px; transition: border-color .2s, box-shadow .2s;
+}
+.form select option { background: var(--bg-2); }
+.form textarea { resize: vertical; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 4px rgba(255,200,61,.15); }
+.form .is-invalid { border-color: #f87171; }
+.form__note { font-size: 13px; color: var(--muted); text-align: center; margin: 0; }
+.form__note.is-error { color: #f87171; }
+
+/* Footer */
+.footer { border-top: 1px solid var(--border); padding: 60px 0 30px; background: var(--bg-2); }
+.footer__inner { display: flex; justify-content: space-between; gap: 40px; flex-wrap: wrap; }
+.footer__tag { color: var(--muted); margin-top: 14px; max-width: 320px; }
+.footer__cols { display: flex; gap: 70px; }
+.footer__cols h4 { font-size: 14px; text-transform: uppercase; letter-spacing: .1em; color: var(--text); margin-bottom: 14px; }
+.footer__cols a { display: block; color: var(--muted); font-size: 14.5px; margin-bottom: 9px; }
+.footer__cols a:hover { color: var(--accent); }
+.footer__bottom { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+.footer__disc { opacity: .7; }
+
+.wa-float {
+  position: fixed; right: 22px; bottom: 22px; z-index: 40; width: 58px; height: 58px; border-radius: 50%;
+  display: grid; place-items: center; background: #25d366; color: #fff; box-shadow: 0 12px 30px -8px rgba(37,211,102,.7);
+  transition: transform .2s;
+}
+.wa-float:hover { transform: scale(1.08); }
+.wa-float .ico { width: 30px; height: 30px; }
+
+/* Reveal */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+.reveal.is-visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  *, *::before, *::after { animation: none !important; }
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .services, .why { grid-template-columns: repeat(2, 1fr); }
+  .hero__inner { grid-template-columns: 1fr; }
+  .hero__visual { max-width: 520px; width: 100%; margin: 0 auto; }
+  .plans, .im-cards { grid-template-columns: 1fr; max-width: 560px; margin-inline: auto; }
+  .plan--featured { transform: none; }
+  .split, .contact, .reqs { grid-template-columns: 1fr; }
+}
+@media (max-width: 900px) {
+  .nav__links {
+    position: fixed; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0; padding: 10px 20px 24px;
+    background: rgba(11,15,26,.97); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border);
+    transform: translateY(-120%); transition: transform .35s ease; z-index: -1;
+  }
+  .nav__links.is-open { transform: none; }
+  .nav__links a { padding: 14px 0; border-bottom: 1px solid var(--border); font-size: 17px; color: var(--text); }
+  .nav__cta-mobile { display: block; }
+  .nav__cta { display: none; }
+  .burger { display: block; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .stat:nth-child(2) { border-right: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--border); }
+  .steps__list { grid-template-columns: repeat(2, 1fr); row-gap: 36px; }
+  .steps__list::before { display: none; }
+}
+@media (max-width: 600px) {
+  .section { padding: 80px 0; }
+  .hero { padding-top: 120px; }
+  .services, .why, .reqs__list, .form__row { grid-template-columns: 1fr; }
+  .hero__visual { height: 400px; }
+  .card-float--main { inset: 70px 0 auto 0; }
+  .card-float--a { display: none; }
+  .card-float--b { right: 0; }
+  .contact { padding: 30px 22px; }
+  .reqs { padding: 28px 24px; }
+  .footer__cols { gap: 40px; }
+}
+
+</style>
+</head>
+<body>
+  <!-- SVG ikon seti -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M15 17a2 2 0 1 0 4 0M3 17v-5l2-5h14l2 5v5M3 12h18"/></symbol>
+    <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2 20 3M17 6l3 3M14 9l2 2"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="M2 16l20-7-3-2-7 2-5-5-2 1 3 5-4 1-2-2-1 1 2 4z"/><path d="M3 21h18"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16c.5-1.5 1.7-2 3-2s2.5.5 3 2M14 10h4M14 14h3"/></symbol>
+    <symbol id="i-brief" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M2 6h12v10H2zM14 10h4l4 4v2h-8"/><circle cx="6" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17l9-10"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24"><path d="M18 6.5A7 7 0 1 0 18 17.5M4 10h10M4 14h9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-12a7 7 0 0 1 14 0c0 5.8-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3"/></symbol>
+    <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
+  </svg>
+
+  <!-- NAVBAR -->
+  <header class="nav" id="nav">
+    <div class="container nav__inner">
+      <a href="#top" class="logo" aria-label="BalticWay">
+        <span class="logo__mark">B</span>
+        <span class="logo__text">Baltic<b>Way</b></span>
+      </a>
+      <nav class="nav__links" id="navLinks">
+        <a href="#services" data-i18n="nav.services">Hizmetler</a>
+        <a href="#drivers" data-i18n="nav.drivers">Bolt & Uber</a>
+        <a href="#transfer" data-i18n="nav.transfer">Transfer & Tur</a>
+        <a href="#immigration" data-i18n="nav.immigration">Oturum & Çalışma</a>
+        <a href="#faq" data-i18n="nav.faq">SSS</a>
+        <a href="#contact" class="nav__cta-mobile" data-i18n="nav.contact">İletişim</a>
+      </nav>
+      <div class="nav__actions">
+        <div class="lang" role="group" aria-label="Dil">
+          <button class="lang__btn is-active" data-lang="tr">TR</button>
+          <button class="lang__btn" data-lang="en">EN</button>
+        </div>
+        <a href="#contact" class="btn btn--primary btn--sm nav__cta" data-i18n="nav.cta">Teklif Al</a>
+        <button class="burger" id="burger" aria-label="Menü"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero__bg" aria-hidden="true">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="grid-lines"></div>
+      </div>
+      <div class="container hero__inner">
+        <div class="hero__content reveal">
+          <span class="pill"><span class="pill__dot"></span><span data-i18n="hero.badge">Vilnius · Litvanya · Avrupa</span></span>
+          <h1 class="hero__title">
+            <span data-i18n="hero.title1">Yolunuz Avrupa'ya,</span><br />
+            <span class="gradient-text" data-i18n="hero.title2">direksiyonunuz bizde.</span>
+          </h1>
+          <p class="hero__lead" data-i18n="hero.lead">Bolt & Uber için hazır araç kiralama, leasing ve rent a car'dan havalimanı karşılamaya; Litvanya oturum kartından Avrupa'da çalışma iznine ve Code 95 belgesine kadar — tek adres, tek muhatap.</p>
+          <div class="hero__ctas">
+            <a href="#contact" class="btn btn--primary btn--lg"><span data-i18n="hero.cta1">Ücretsiz Danışmanlık</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+            <a href="#services" class="btn btn--ghost btn--lg" data-i18n="hero.cta2">Hizmetleri İncele</a>
+          </div>
+          <ul class="hero__trust">
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t1">Bolt & Uber'e uygun araçlar</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t2">Türkçe · English · Русский destek</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t3">Şeffaf fiyat, gizli ücret yok</span></li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="card-float card-float--main glass">
+            <div class="cf__head">
+              <span class="cf__tag" data-i18n="hero.card.tag">Haftalık Kiralama</span>
+              <span class="cf__status"><i></i><span data-i18n="hero.card.status">Hazır</span></span>
+            </div>
+            <div class="cf__car">
+              <svg viewBox="0 0 320 120" class="car-svg">
+                <defs>
+                  <linearGradient id="carBody" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+                </defs>
+                <ellipse cx="160" cy="108" rx="140" ry="8" fill="#000" opacity=".35"/>
+                <path d="M20 82c0-10 6-16 18-18l42-8 34-26c8-6 16-8 26-8h70c12 0 20 4 28 12l26 24 34 6c12 2 18 8 18 18v10c0 4-3 6-6 6H26c-4 0-6-2-6-6z" fill="url(#carBody)"/>
+                <path d="M122 34c6-5 12-6 20-6h28v30h-78zM180 28h22c9 0 14 3 20 9l20 21h-62z" fill="#0b0f1a" opacity=".82"/>
+                <rect x="140" y="66" width="44" height="4" rx="2" fill="#0b0f1a" opacity=".3"/>
+                <circle cx="80" cy="96" r="20" fill="#0b0f1a"/><circle cx="80" cy="96" r="9" fill="#9aa4b8"/>
+                <circle cx="246" cy="96" r="20" fill="#0b0f1a"/><circle cx="246" cy="96" r="9" fill="#9aa4b8"/>
+                <rect x="286" y="70" width="14" height="6" rx="3" fill="#fff" opacity=".9"/>
+                <rect x="150" y="12" width="30" height="10" rx="3" fill="#0b0f1a"/><text x="165" y="20" font-size="7" font-weight="700" fill="#ffd23f" text-anchor="middle" font-family="sans-serif">TAXI</text>
+              </svg>
+            </div>
+            <div class="cf__row">
+              <div><small data-i18n="hero.card.model">Model</small><b>Toyota Prius+</b></div>
+              <div><small data-i18n="hero.card.fuel">Yakıt</small><b>Hybrid</b></div>
+              <div><small data-i18n="hero.card.price">Haftalık</small><b>€180</b></div>
+            </div>
+          </div>
+          <div class="card-float card-float--a glass">
+            <span class="cf-ico"><svg class="ico"><use href="#i-id"/></svg></span>
+            <div><b data-i18n="hero.fa.title">Oturum Kartı</b><small data-i18n="hero.fa.sub">Başvuru takibi</small></div>
+          </div>
+          <div class="card-float card-float--b glass">
+            <span class="cf-ico cf-ico--green"><svg class="ico"><use href="#i-plane"/></svg></span>
+            <div><b>VNO → Vilnius</b><small data-i18n="hero.fb.sub">Karşılama 24/7</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats reveal">
+          <div class="stat"><b>8</b><span data-i18n="stats.s1">farklı hizmet alanı</span></div>
+          <div class="stat"><b>24/7</b><span data-i18n="stats.s2">havalimanı karşılama</span></div>
+          <div class="stat"><b>3</b><span data-i18n="stats.s3">dilde destek</span></div>
+          <div class="stat"><b>1</b><span data-i18n="stats.s4">muhatap, uçtan uca süreç</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="services.eyebrow">Hizmetlerimiz</span>
+          <h2 data-i18n="services.title">İhtiyacınız olan her şey, tek çatı altında</h2>
+          <p data-i18n="services.lead">Litvanya'ya geldiğiniz ilk günden, yollarda kazanmaya başladığınız güne kadar yanınızdayız.</p>
+        </div>
+
+        <div class="services">
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-car"/></svg></span>
+            <h3 data-i18n="sv.taxi.t">Bolt & Uber Taksi Kiralama</h3>
+            <p data-i18n="sv.taxi.d">Platformlara kayıtlı, sigortalı ve muayeneli araçlar. Haftalık ödeme, hemen çalışmaya başlayın.</p>
+            <a href="#drivers" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-key"/></svg></span>
+            <h3 data-i18n="sv.lease.t">Leasing</h3>
+            <p data-i18n="sv.lease.d">Kirala-sahip ol modeliyle düzenli ödemelerle aracın sahibi olun. Esnek vade seçenekleri.</p>
+            <a href="#drivers" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-euro"/></svg></span>
+            <h3 data-i18n="sv.rent.t">Rent a Car</h3>
+            <p data-i18n="sv.rent.d">Günlük, haftalık ve aylık bireysel araç kiralama. Ekonomik, konfor ve geniş aile araçları.</p>
+            <a href="#contact" class="service__link"><span data-i18n="common.book">Rezervasyon</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-plane"/></svg></span>
+            <h3 data-i18n="sv.airport.t">Havalimanı Karşılama</h3>
+            <p data-i18n="sv.airport.d">Vilnius (VNO), Kaunas (KUN) ve Riga havalimanlarından isim tabelasıyla karşılama ve transfer.</p>
+            <a href="#transfer" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-map"/></svg></span>
+            <h3 data-i18n="sv.tour.t">Turlar</h3>
+            <p data-i18n="sv.tour.d">Vilnius eski şehir, Trakai Kalesi, Kaunas ve Baltık turları. Özel şoförlü, rehberli seçenekler.</p>
+            <a href="#transfer" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-id"/></svg></span>
+            <h3 data-i18n="sv.trp.t">Litvanya Oturum Kartı</h3>
+            <p data-i18n="sv.trp.d">Geçici oturum izni (TRP) başvurusu, evrak hazırlığı, randevu ve Migris süreç takibi.</p>
+            <a href="#immigration" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-brief"/></svg></span>
+            <h3 data-i18n="sv.work.t">Avrupa'da Çalışma Oturumu</h3>
+            <p data-i18n="sv.work.d">İşçi olarak çalışma izni, işveren eşleştirme ve Avrupa'ya yerleşim sürecinde danışmanlık.</p>
+            <a href="#immigration" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+          <article class="service reveal">
+            <span class="service__ico"><svg class="ico"><use href="#i-truck"/></svg></span>
+            <h3 data-i18n="sv.code95.t">Code 95 Belgesi</h3>
+            <p data-i18n="sv.code95.d">Profesyonel sürücüler için Code 95 eğitimi ve sınav sürecinde kayıt, yönlendirme ve evrak desteği.</p>
+            <a href="#immigration" class="service__link"><span data-i18n="common.more">Detaylar</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRIVERS: BOLT & UBER -->
+    <section class="section section--alt" id="drivers">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="drv.eyebrow">Sürücüler İçin</span>
+          <h2 data-i18n="drv.title">Bolt & Uber'de bu hafta kazanmaya başlayın</h2>
+          <p data-i18n="drv.lead">Aracınızı seçin, evrakları biz halledelim. İhtiyacınıza uygun planı seçin.</p>
+        </div>
+
+        <div class="plans">
+          <div class="plan reveal">
+            <div class="plan__head">
+              <h3 data-i18n="plan.rent.t">Taksi Kiralama</h3>
+              <p data-i18n="plan.rent.d">Kısa vadeli, esnek</p>
+            </div>
+            <div class="plan__price"><small data-i18n="plan.from">başlangıç</small><b>€180</b><span data-i18n="plan.week">/ hafta</span></div>
+            <ul class="plan__list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f1">Bolt & Uber'e kayıtlı araç</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f2">Kasko & zorunlu sigorta dahil</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f3">Bakım ve servis dahil</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.rent.f4">Minimum 1 hafta</span></li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-plan="Taksi Kiralama" data-i18n="plan.cta">Başvur</a>
+          </div>
+
+          <div class="plan plan--featured reveal">
+            <span class="plan__badge" data-i18n="plan.popular">En Popüler</span>
+            <div class="plan__head">
+              <h3 data-i18n="plan.lease.t">Leasing (Kirala-Sahip Ol)</h3>
+              <p data-i18n="plan.lease.d">Ödedikçe aracın sizin olsun</p>
+            </div>
+            <div class="plan__price"><small data-i18n="plan.from">başlangıç</small><b>€220</b><span data-i18n="plan.week">/ hafta</span></div>
+            <ul class="plan__list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f1">Vade sonunda araç sizin</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f2">12 – 36 ay esnek vade</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f3">Düşük peşinat seçenekleri</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.lease.f4">Taksi lisansı & platform kaydı desteği</span></li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block" data-plan="Leasing" data-i18n="plan.cta">Başvur</a>
+          </div>
+
+          <div class="plan reveal">
+            <div class="plan__head">
+              <h3 data-i18n="plan.car.t">Rent a Car</h3>
+              <p data-i18n="plan.car.d">Bireysel kullanım</p>
+            </div>
+            <div class="plan__price"><small data-i18n="plan.from">başlangıç</small><b>€29</b><span data-i18n="plan.day">/ gün</span></div>
+            <ul class="plan__list">
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f1">Günlük / haftalık / aylık</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f2">Havalimanına teslim</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f3">Sınırsız kilometre seçeneği</span></li>
+              <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="plan.car.f4">Baltık ülkelerine geçiş izni</span></li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block" data-plan="Rent a Car" data-i18n="plan.cta2">Rezervasyon Yap</a>
+          </div>
+        </div>
+
+        <div class="reqs reveal">
+          <div class="reqs__text">
+            <h3 data-i18n="req.title">Sürücü olmak için gerekenler</h3>
+            <p data-i18n="req.lead">Eksik evrakınız mı var? Sorun değil — süreçte size adım adım rehberlik ediyoruz.</p>
+          </div>
+          <ul class="reqs__list">
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r1">Geçerli sürücü belgesi (B sınıfı)</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r2">Pasaport veya kimlik kartı</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r3">Litvanya oturum izni / çalışma hakkı</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="req.r4">Sabıka kaydı belgesi</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSFER & TOURS -->
+    <section class="section" id="transfer">
+      <div class="container split">
+        <div class="split__media reveal" aria-hidden="true">
+          <div class="route glass">
+            <div class="route__line"></div>
+            <div class="route__stop"><span class="dot dot--start"></span><div><b data-i18n="tr.stop1">Vilnius Havalimanı (VNO)</b><small data-i18n="tr.stop1s">İsim tabelasıyla karşılama</small></div></div>
+            <div class="route__stop"><span class="dot"></span><div><b data-i18n="tr.stop2">Otel / Konaklama</b><small data-i18n="tr.stop2s">Bagaj yardımı</small></div></div>
+            <div class="route__stop"><span class="dot"></span><div><b data-i18n="tr.stop3">Trakai Kalesi</b><small data-i18n="tr.stop3s">Yarım günlük tur</small></div></div>
+            <div class="route__stop"><span class="dot dot--end"></span><div><b data-i18n="tr.stop4">Vilnius Eski Şehir</b><small data-i18n="tr.stop4s">UNESCO mirası</small></div></div>
+          </div>
+        </div>
+        <div class="split__content reveal">
+          <span class="eyebrow" data-i18n="tr.eyebrow">Transfer & Turlar</span>
+          <h2 data-i18n="tr.title">Uçaktan iner inmez sizi karşılıyoruz</h2>
+          <p data-i18n="tr.lead">Uçuşunuzu takip ediyor, gecikmelerde ekstra ücret almadan bekliyoruz. Ardından Litvanya'nın en güzel noktalarını özel şoförlü araçla keşfedin.</p>
+          <ul class="features">
+            <li><span class="features__ico"><svg class="ico"><use href="#i-clock"/></svg></span><div><b data-i18n="tr.f1t">7/24 Karşılama</b><p data-i18n="tr.f1d">Gece uçuşları dahil, uçuş takibi ile.</p></div></li>
+            <li><span class="features__ico"><svg class="ico"><use href="#i-globe"/></svg></span><div><b data-i18n="tr.f2t">Şehirlerarası & Baltık</b><p data-i18n="tr.f2d">Kaunas, Riga, Tallinn ve Varşova transferleri.</p></div></li>
+            <li><span class="features__ico"><svg class="ico"><use href="#i-map"/></svg></span><div><b data-i18n="tr.f3t">Rehberli Turlar</b><p data-i18n="tr.f3d">Trakai, Kernavė, Kaunas, Haçlar Tepesi ve daha fazlası.</p></div></li>
+          </ul>
+          <a href="#contact" class="btn btn--primary" data-plan="Havalimanı Transfer / Tur"><span data-i18n="tr.cta">Transfer Ayırt</span><svg class="ico"><use href="#i-arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- IMMIGRATION -->
+    <section class="section section--alt" id="immigration">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="im.eyebrow">Oturum, Çalışma İzni & Code 95</span>
+          <h2 data-i18n="im.title">Avrupa'ya yerleşiminizi adım adım planlıyoruz</h2>
+          <p data-i18n="im.lead">Litvanya oturum kartı ile Schengen bölgesinde yaşama ve çalışma yolunu açın. Evrak, randevu ve takip — hepsi bizde.</p>
+        </div>
+
+        <div class="im-cards">
+          <div class="im-card reveal">
+            <span class="im-card__num">01</span>
+            <span class="service__ico"><svg class="ico"><use href="#i-id"/></svg></span>
+            <h3 data-i18n="im.c1t">Litvanya Oturum Kartı (TRP)</h3>
+            <ul>
+              <li data-i18n="im.c1l1">Çalışma, şirket kurma ve aile birleşimi temelli başvurular</li>
+              <li data-i18n="im.c1l2">Migris sistemine başvuru ve randevu</li>
+              <li data-i18n="im.c1l3">Konaklama adresi ve evrak tercümesi desteği</li>
+              <li data-i18n="im.c1l4">Kart yenileme ve kalıcı oturuma geçiş</li>
+            </ul>
+          </div>
+          <div class="im-card reveal">
+            <span class="im-card__num">02</span>
+            <span class="service__ico"><svg class="ico"><use href="#i-brief"/></svg></span>
+            <h3 data-i18n="im.c2t">Avrupa'da İşçi Olarak Çalışma</h3>
+            <ul>
+              <li data-i18n="im.c2l1">Lojistik, inşaat, üretim ve sürücülük sektörleri</li>
+              <li data-i18n="im.c2l2">İşveren eşleştirme ve iş sözleşmesi</li>
+              <li data-i18n="im.c2l3">Ulusal vize (D) ve çalışma izni başvurusu</li>
+              <li data-i18n="im.c2l4">Varış sonrası uyum ve konaklama desteği</li>
+            </ul>
+          </div>
+          <div class="im-card reveal">
+            <span class="im-card__num">03</span>
+            <span class="service__ico"><svg class="ico"><use href="#i-truck"/></svg></span>
+            <h3 data-i18n="im.c3t">Code 95 (Profesyonel Sürücü)</h3>
+            <ul>
+              <li data-i18n="im.c3l1">C / CE / D sınıfı sürücüler için</li>
+              <li data-i18n="im.c3l2">Eğitim kursu kaydı ve sınav takibi</li>
+              <li data-i18n="im.c3l3">Ehliyet denkliği / değişimi yönlendirmesi</li>
+              <li data-i18n="im.c3l4">Tır ve otobüs şoförlüğü iş fırsatları</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="steps reveal">
+          <h3 class="steps__title" data-i18n="st.title">Süreç nasıl işliyor?</h3>
+          <ol class="steps__list">
+            <li><span>1</span><b data-i18n="st.s1t">Ücretsiz Görüşme</b><p data-i18n="st.s1d">Durumunuzu ve hedefinizi dinliyoruz.</p></li>
+            <li><span>2</span><b data-i18n="st.s2t">Yol Haritası</b><p data-i18n="st.s2d">Size özel plan, süre ve maliyet çıkarıyoruz.</p></li>
+            <li><span>3</span><b data-i18n="st.s3t">Evrak & Başvuru</b><p data-i18n="st.s3d">Belgeleri hazırlıyor, başvuruyu yapıyoruz.</p></li>
+            <li><span>4</span><b data-i18n="st.s4t">Takip & Varış</b><p data-i18n="st.s4d">Sonuçlanana kadar takip, varışta karşılama.</p></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY US -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="why.eyebrow">Neden Biz?</span>
+          <h2 data-i18n="why.title">Güven, hız ve tek muhatap</h2>
+        </div>
+        <div class="why">
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-shield"/></svg></span><h3 data-i18n="why.w1t">Yasal & Şeffaf</h3><p data-i18n="why.w1d">Tüm sözleşmeler yazılı, tüm ücretler baştan net.</p></div>
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-chat"/></svg></span><h3 data-i18n="why.w2t">Kendi Dilinizde</h3><p data-i18n="why.w2d">Türkçe, İngilizce ve Rusça birebir iletişim.</p></div>
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-clock"/></svg></span><h3 data-i18n="why.w3t">Hızlı Dönüş</h3><p data-i18n="why.w3d">WhatsApp üzerinden aynı gün yanıt.</p></div>
+          <div class="why__item reveal"><span class="service__ico"><svg class="ico"><use href="#i-pin"/></svg></span><h3 data-i18n="why.w4t">Yerel Ofis</h3><p data-i18n="why.w4d">Vilnius'ta yüz yüze görüşme imkânı.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section--alt" id="faq">
+      <div class="container container--narrow">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="faq.eyebrow">Sıkça Sorulan Sorular</span>
+          <h2 data-i18n="faq.title">Aklınızdaki sorular</h2>
+        </div>
+        <div class="faq">
+          <details class="faq__item reveal"><summary data-i18n="faq.q1">Bolt / Uber'de çalışmak için kendi aracım olmalı mı?</summary><p data-i18n="faq.a1">Hayır. Platformlara uygun, sigortalı araçlarımızı haftalık kiralayabilir veya leasing ile zamanla sahibi olabilirsiniz.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q2">Litvanya oturum kartı ne kadar sürede çıkar?</summary><p data-i18n="faq.a2">Süre başvuru türüne ve Migris yoğunluğuna göre değişir. Görüşmede size güncel ve gerçekçi bir takvim sunuyoruz.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q3">Litvanya oturumu ile diğer AB ülkelerinde çalışabilir miyim?</summary><p data-i18n="faq.a3">Litvanya oturum kartı Schengen bölgesinde seyahat hakkı verir; başka bir ülkede çalışmak için genellikle o ülkenin kurallarına göre ayrı izin gerekir. Size uygun yolu birlikte planlıyoruz.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q4">Code 95 nedir, kimler almalı?</summary><p data-i18n="faq.a4">Code 95, AB'de ticari amaçla kamyon (C/CE) veya otobüs (D) kullanan profesyonel sürücüler için zorunlu mesleki yeterlilik belgesidir.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q5">Havalimanı karşılamada uçuşum gecikirse ne olur?</summary><p data-i18n="faq.a5">Uçuşunuzu canlı takip ediyoruz; gecikmelerde şoförümüz ek ücret almadan sizi bekler.</p></details>
+          <details class="faq__item reveal"><summary data-i18n="faq.q6">Ödemeyi nasıl yapabilirim?</summary><p data-i18n="faq.a6">Banka havalesi, kart veya nakit ile ödeme yapabilirsiniz. Tüm ödemeler için fatura/makbuz düzenlenir.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container">
+        <div class="contact glass reveal">
+          <div class="contact__info">
+            <span class="eyebrow" data-i18n="ct.eyebrow">İletişim</span>
+            <h2 data-i18n="ct.title">Hadi başlayalım</h2>
+            <p data-i18n="ct.lead">Formu doldurun, WhatsApp üzerinden en kısa sürede size dönelim. Ya da doğrudan arayın.</p>
+            <ul class="contact__list">
+              <li><span class="features__ico"><svg class="ico"><use href="#i-phone"/></svg></span><a href="tel:+37060000000">+370 600 00000</a></li>
+              <li><span class="features__ico"><svg class="ico"><use href="#i-wa"/></svg></span><a href="https://wa.me/37060000000" target="_blank" rel="noopener">WhatsApp</a></li>
+              <li><span class="features__ico"><svg class="ico"><use href="#i-mail"/></svg></span><a href="mailto:info@example.com">info@example.com</a></li>
+              <li><span class="features__ico"><svg class="ico"><use href="#i-pin"/></svg></span><span>Vilnius, Lietuva</span></li>
+            </ul>
+          </div>
+          <form class="form" id="contactForm" novalidate>
+            <div class="form__row">
+              <label><span data-i18n="ct.name">Ad Soyad</span><input type="text" name="name" required autocomplete="name" /></label>
+              <label><span data-i18n="ct.phone">Telefon / WhatsApp</span><input type="tel" name="phone" required autocomplete="tel" placeholder="+370 ..." /></label>
+            </div>
+            <label><span data-i18n="ct.service">Hizmet</span>
+              <select name="service" id="serviceSelect">
+                <option data-i18n="sv.taxi.t">Bolt & Uber Taksi Kiralama</option>
+                <option data-i18n="sv.lease.t">Leasing</option>
+                <option data-i18n="sv.rent.t">Rent a Car</option>
+                <option data-i18n="sv.airport.t">Havalimanı Karşılama</option>
+                <option data-i18n="sv.tour.t">Turlar</option>
+                <option data-i18n="sv.trp.t">Litvanya Oturum Kartı</option>
+                <option data-i18n="sv.work.t">Avrupa'da Çalışma Oturumu</option>
+                <option data-i18n="sv.code95.t">Code 95 Belgesi</option>
+              </select>
+            </label>
+            <label><span data-i18n="ct.msg">Mesajınız</span><textarea name="message" rows="4"></textarea></label>
+            <button type="submit" class="btn btn--primary btn--block btn--lg"><svg class="ico"><use href="#i-wa"/></svg><span data-i18n="ct.send">WhatsApp ile Gönder</span></button>
+            <p class="form__note" id="formNote" data-i18n="ct.note">Bilgileriniz yalnızca size dönüş yapmak için kullanılır.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <a href="#top" class="logo"><span class="logo__mark">B</span><span class="logo__text">Baltic<b>Way</b></span></a>
+        <p class="footer__tag" data-i18n="ft.tag">Vilnius merkezli mobilite ve yerleşim danışmanlığı.</p>
+      </div>
+      <div class="footer__cols">
+        <div>
+          <h4 data-i18n="ft.services">Hizmetler</h4>
+          <a href="#drivers" data-i18n="sv.taxi.t">Bolt & Uber Taksi Kiralama</a>
+          <a href="#drivers" data-i18n="sv.lease.t">Leasing</a>
+          <a href="#transfer" data-i18n="sv.airport.t">Havalimanı Karşılama</a>
+          <a href="#immigration" data-i18n="sv.trp.t">Litvanya Oturum Kartı</a>
+        </div>
+        <div>
+          <h4 data-i18n="ft.company">Kurumsal</h4>
+          <a href="#why" data-i18n="why.eyebrow">Neden Biz?</a>
+          <a href="#faq" data-i18n="nav.faq">SSS</a>
+          <a href="#contact" data-i18n="nav.contact">İletişim</a>
+        </div>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <span>© <span id="year"></span> BalticWay. <span data-i18n="ft.rights">Tüm hakları saklıdır.</span></span>
+      <span class="footer__disc" data-i18n="ft.disc">Bolt ve Uber, ilgili şirketlerin tescilli markalarıdır; bu site ile resmi bir bağlantıları yoktur.</span>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/37060000000" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
+
+  <script>
+// Türkçe metinler doğrudan index.html içindedir (varsayılan dil).
+// Yeni dil eklemek için aşağıya aynı anahtarlarla yeni bir nesne ekleyin (ör. lt, ru)
+// ve index.html'deki dil seçicisine bir buton ekleyin.
+window.I18N = {
+  en: {
+    "nav.services": "Services",
+    "nav.drivers": "Bolt & Uber",
+    "nav.transfer": "Transfers & Tours",
+    "nav.immigration": "Residency & Work",
+    "nav.faq": "FAQ",
+    "nav.contact": "Contact",
+    "nav.cta": "Get a Quote",
+
+    "hero.badge": "Vilnius · Lithuania · Europe",
+    "hero.title1": "Your road to Europe,",
+    "hero.title2": "we've got the wheel.",
+    "hero.lead": "From ready-to-drive Bolt & Uber rentals, leasing and rent a car to airport pick-ups; from Lithuanian residence permits to EU work permits and Code 95 — one place, one point of contact.",
+    "hero.cta1": "Free Consultation",
+    "hero.cta2": "Explore Services",
+    "hero.t1": "Bolt & Uber ready vehicles",
+    "hero.t2": "Türkçe · English · Русский support",
+    "hero.t3": "Transparent pricing, no hidden fees",
+    "hero.card.tag": "Weekly Rental",
+    "hero.card.status": "Available",
+    "hero.card.model": "Model",
+    "hero.card.fuel": "Fuel",
+    "hero.card.price": "Weekly",
+    "hero.fa.title": "Residence Permit",
+    "hero.fa.sub": "Application tracking",
+    "hero.fb.sub": "24/7 pick-up",
+
+    "stats.s1": "service areas",
+    "stats.s2": "airport pick-up",
+    "stats.s3": "support languages",
+    "stats.s4": "contact, end-to-end process",
+
+    "services.eyebrow": "Our Services",
+    "services.title": "Everything you need, under one roof",
+    "services.lead": "We're with you from your first day in Lithuania to the day you start earning on the road.",
+    "common.more": "Details",
+    "common.book": "Book now",
+
+    "sv.taxi.t": "Bolt & Uber Taxi Rental",
+    "sv.taxi.d": "Platform-registered, insured and inspected vehicles. Weekly payments — start driving right away.",
+    "sv.lease.t": "Leasing",
+    "sv.lease.d": "Rent-to-own: become the owner through regular payments. Flexible terms.",
+    "sv.rent.t": "Rent a Car",
+    "sv.rent.d": "Daily, weekly and monthly personal car rental. Economy, comfort and family vehicles.",
+    "sv.airport.t": "Airport Pick-up",
+    "sv.airport.d": "Meet & greet with a name sign and transfers from Vilnius (VNO), Kaunas (KUN) and Riga airports.",
+    "sv.tour.t": "Tours",
+    "sv.tour.d": "Vilnius Old Town, Trakai Castle, Kaunas and Baltic tours. Private driver and guided options.",
+    "sv.trp.t": "Lithuanian Residence Permit",
+    "sv.trp.d": "Temporary residence permit (TRP) applications, document preparation, appointments and Migris tracking.",
+    "sv.work.t": "EU Work Residency",
+    "sv.work.d": "Work permits for employees, employer matching and guidance on settling in Europe.",
+    "sv.code95.t": "Code 95 Certificate",
+    "sv.code95.d": "Registration, guidance and paperwork support for Code 95 training and exams for professional drivers.",
+
+    "drv.eyebrow": "For Drivers",
+    "drv.title": "Start earning on Bolt & Uber this week",
+    "drv.lead": "Pick your car, we handle the paperwork. Choose the plan that fits you.",
+    "plan.from": "from",
+    "plan.week": "/ week",
+    "plan.day": "/ day",
+    "plan.cta": "Apply",
+    "plan.cta2": "Book Now",
+    "plan.popular": "Most Popular",
+    "plan.rent.t": "Taxi Rental",
+    "plan.rent.d": "Short-term, flexible",
+    "plan.rent.f1": "Car registered on Bolt & Uber",
+    "plan.rent.f2": "Comprehensive & liability insurance",
+    "plan.rent.f3": "Maintenance and service included",
+    "plan.rent.f4": "Minimum 1 week",
+    "plan.lease.t": "Leasing (Rent-to-Own)",
+    "plan.lease.d": "Pay as you go, own the car",
+    "plan.lease.f1": "The car is yours at the end",
+    "plan.lease.f2": "Flexible 12 – 36 month terms",
+    "plan.lease.f3": "Low down payment options",
+    "plan.lease.f4": "Taxi licence & platform sign-up help",
+    "plan.car.t": "Rent a Car",
+    "plan.car.d": "Personal use",
+    "plan.car.f1": "Daily / weekly / monthly",
+    "plan.car.f2": "Airport delivery",
+    "plan.car.f3": "Unlimited mileage option",
+    "plan.car.f4": "Cross-border travel in the Baltics",
+
+    "req.title": "What you need to drive",
+    "req.lead": "Missing a document? No problem — we guide you step by step.",
+    "req.r1": "Valid driving licence (category B)",
+    "req.r2": "Passport or ID card",
+    "req.r3": "Lithuanian residence permit / right to work",
+    "req.r4": "Criminal record certificate",
+
+    "tr.eyebrow": "Transfers & Tours",
+    "tr.title": "We meet you the moment you land",
+    "tr.lead": "We track your flight and wait at no extra charge if it's delayed. Then discover Lithuania's most beautiful spots with a private driver.",
+    "tr.f1t": "24/7 Pick-up",
+    "tr.f1d": "Night flights included, with flight tracking.",
+    "tr.f2t": "Intercity & Baltics",
+    "tr.f2d": "Transfers to Kaunas, Riga, Tallinn and Warsaw.",
+    "tr.f3t": "Guided Tours",
+    "tr.f3d": "Trakai, Kernavė, Kaunas, the Hill of Crosses and more.",
+    "tr.cta": "Book a Transfer",
+    "tr.stop1": "Vilnius Airport (VNO)",
+    "tr.stop1s": "Meet & greet with name sign",
+    "tr.stop2": "Hotel / Accommodation",
+    "tr.stop2s": "Luggage assistance",
+    "tr.stop3": "Trakai Castle",
+    "tr.stop3s": "Half-day tour",
+    "tr.stop4": "Vilnius Old Town",
+    "tr.stop4s": "UNESCO heritage",
+
+    "im.eyebrow": "Residency, Work Permits & Code 95",
+    "im.title": "We plan your move to Europe step by step",
+    "im.lead": "Open the door to living and working in the Schengen area with a Lithuanian residence permit. Documents, appointments and follow-up — all handled.",
+    "im.c1t": "Lithuanian Residence Permit (TRP)",
+    "im.c1l1": "Applications based on employment, company or family reunification",
+    "im.c1l2": "Migris application and appointment booking",
+    "im.c1l3": "Address registration and document translation support",
+    "im.c1l4": "Renewals and transition to permanent residency",
+    "im.c2t": "Working in Europe as an Employee",
+    "im.c2l1": "Logistics, construction, manufacturing and driving sectors",
+    "im.c2l2": "Employer matching and employment contract",
+    "im.c2l3": "National (D) visa and work permit applications",
+    "im.c2l4": "Post-arrival integration and housing support",
+    "im.c3t": "Code 95 (Professional Driver)",
+    "im.c3l1": "For C / CE / D category drivers",
+    "im.c3l2": "Training course enrolment and exam tracking",
+    "im.c3l3": "Guidance on licence recognition / exchange",
+    "im.c3l4": "Truck and bus driver job opportunities",
+
+    "st.title": "How does it work?",
+    "st.s1t": "Free Consultation",
+    "st.s1d": "We listen to your situation and goals.",
+    "st.s2t": "Roadmap",
+    "st.s2d": "A personal plan with timeline and costs.",
+    "st.s3t": "Documents & Application",
+    "st.s3d": "We prepare documents and file the application.",
+    "st.s4t": "Follow-up & Arrival",
+    "st.s4d": "Tracking until the decision, pick-up on arrival.",
+
+    "why.eyebrow": "Why Us?",
+    "why.title": "Trust, speed and a single contact",
+    "why.w1t": "Legal & Transparent",
+    "why.w1d": "Every contract in writing, every fee clear upfront.",
+    "why.w2t": "In Your Language",
+    "why.w2d": "One-on-one communication in Turkish, English and Russian.",
+    "why.w3t": "Fast Response",
+    "why.w3d": "Same-day replies via WhatsApp.",
+    "why.w4t": "Local Office",
+    "why.w4d": "Meet us in person in Vilnius.",
+
+    "faq.eyebrow": "Frequently Asked Questions",
+    "faq.title": "Questions on your mind",
+    "faq.q1": "Do I need my own car to drive for Bolt / Uber?",
+    "faq.a1": "No. You can rent one of our platform-ready, insured cars weekly, or own one over time through leasing.",
+    "faq.q2": "How long does a Lithuanian residence permit take?",
+    "faq.a2": "It depends on the application type and Migris workload. We'll give you a current, realistic timeline during the consultation.",
+    "faq.q3": "Can I work in other EU countries with a Lithuanian permit?",
+    "faq.a3": "A Lithuanian residence permit lets you travel within Schengen; working in another country usually requires a separate permit under that country's rules. We'll plan the right path with you.",
+    "faq.q4": "What is Code 95 and who needs it?",
+    "faq.a4": "Code 95 is the mandatory Certificate of Professional Competence for drivers operating trucks (C/CE) or buses (D) commercially in the EU.",
+    "faq.q5": "What if my flight is delayed?",
+    "faq.a5": "We track your flight live; our driver waits for you at no extra cost.",
+    "faq.q6": "How can I pay?",
+    "faq.a6": "Bank transfer, card or cash. An invoice/receipt is issued for every payment.",
+
+    "ct.eyebrow": "Contact",
+    "ct.title": "Let's get started",
+    "ct.lead": "Fill in the form and we'll get back to you on WhatsApp as soon as possible. Or just call us.",
+    "ct.name": "Full Name",
+    "ct.phone": "Phone / WhatsApp",
+    "ct.service": "Service",
+    "ct.msg": "Your Message",
+    "ct.send": "Send via WhatsApp",
+    "ct.note": "Your details are used only to get back to you.",
+    "ct.err": "Please enter your name and phone number.",
+
+    "ft.tag": "Vilnius-based mobility and relocation consultancy.",
+    "ft.services": "Services",
+    "ft.company": "Company",
+    "ft.rights": "All rights reserved.",
+    "ft.disc": "Bolt and Uber are trademarks of their respective owners; they are not officially affiliated with this site."
+  }
+};
+
+</script>
+  <script>
+(() => {
+  // === Ayarlar: kendi WhatsApp numaranızı buraya yazın (ülke koduyla, + ve boşluk olmadan) ===
+  const WHATSAPP_NUMBER = "37060000000";
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+
+  // --- Yıl ---
+  $("#year").textContent = new Date().getFullYear();
+
+  // --- Navbar scroll durumu ---
+  const nav = $("#nav");
+  const onScroll = () => nav.classList.toggle("is-scrolled", window.scrollY > 20);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // --- Mobil menü ---
+  const burger = $("#burger");
+  const links = $("#navLinks");
+  burger.addEventListener("click", () => {
+    burger.classList.toggle("is-open");
+    links.classList.toggle("is-open");
+  });
+  $$("a", links).forEach(a => a.addEventListener("click", () => {
+    burger.classList.remove("is-open");
+    links.classList.remove("is-open");
+  }));
+
+  // --- Görünür olunca animasyon ---
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("is-visible"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+  $$(".reveal").forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 70}ms`;
+    io.observe(el);
+  });
+
+  // --- Kartlarda imleci takip eden ışık ---
+  $$(".service").forEach(card => {
+    card.addEventListener("pointermove", e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+      card.style.setProperty("--my", `${e.clientY - r.top}px`);
+    });
+  });
+
+  // --- Çoklu dil ---
+  const nodes = $$("[data-i18n]");
+  const original = new Map(nodes.map(n => [n, n.textContent]));
+  const TR_EXTRA = { "ct.err": "Lütfen ad soyad ve telefon bilgisini girin." };
+  let lang = "tr";
+
+  const t = key => (lang !== "tr" && window.I18N?.[lang]?.[key]) || TR_EXTRA[key] || key;
+
+  function setLang(next) {
+    lang = (next === "tr" || window.I18N?.[next]) ? next : "tr";
+    document.documentElement.lang = lang;
+    nodes.forEach(n => {
+      const val = lang === "tr" ? original.get(n) : window.I18N[lang][n.dataset.i18n];
+      if (val) n.textContent = val;
+    });
+    $$(".lang__btn").forEach(b => b.classList.toggle("is-active", b.dataset.lang === lang));
+    try { localStorage.setItem("lang", lang); } catch (_) {}
+  }
+  $$(".lang__btn").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+  let saved = null;
+  try { saved = localStorage.getItem("lang"); } catch (_) {}
+  if (saved && saved !== "tr") setLang(saved);
+
+  // --- Plan butonları formdaki hizmeti seçsin ---
+  const select = $("#serviceSelect");
+  const planMap = { "Taksi Kiralama": 0, "Leasing": 1, "Rent a Car": 2, "Havalimanı Transfer / Tur": 3 };
+  $$("[data-plan]").forEach(btn => btn.addEventListener("click", () => {
+    const idx = planMap[btn.dataset.plan];
+    if (idx !== undefined) select.selectedIndex = idx;
+  }));
+
+  // --- İletişim formu → WhatsApp ---
+  const form = $("#contactForm");
+  const note = $("#formNote");
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = data.get("name").trim();
+    const phone = data.get("phone").trim();
+    form.name.classList.toggle("is-invalid", !name);
+    form.phone.classList.toggle("is-invalid", !phone);
+    if (!name || !phone) {
+      note.textContent = t("ct.err");
+      note.classList.add("is-error");
+      return;
+    }
+    note.classList.remove("is-error");
+    const service = select.options[select.selectedIndex].textContent;
+    const msg = [
+      lang === "tr" ? "Merhaba, web sitenizden ulaşıyorum." : "Hello, I'm contacting you from your website.",
+      `👤 ${name}`,
+      `📞 ${phone}`,
+      `🛠 ${service}`,
+      data.get("message").trim() && `💬 ${data.get("message").trim()}`
+    ].filter(Boolean).join("\n");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+  });
+})();
+
+</script>
+</body>
+</html>

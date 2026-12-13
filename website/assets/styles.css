@@ -130,7 +130,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .cf__row small { display: block; color: var(--muted); font-size: 12px; }
 .cf__row b { font-size: 15px; }
 .card-float--a, .card-float--b { display: flex; align-items: center; gap: 12px; padding: 14px 18px; }
-.card-float--a { left: -20px; bottom: 30px; animation: bob 6s ease-in-out infinite .8s; }
+.card-float--a { left: -20px; bottom: -40px; animation: bob 6s ease-in-out infinite .8s; }
 .card-float--b { right: -10px; top: -10px; animation: bob 8s ease-in-out infinite 1.5s; }
 .card-float small { display: block; color: var(--muted); font-size: 12px; }
 .card-float b { font-size: 14px; }
