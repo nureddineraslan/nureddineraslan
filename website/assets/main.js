@@ -154,7 +154,12 @@
     "cars.photos": "foto",
     "cars.nophoto": "Fotoğraf yakında",
     "cars.msg": "Merhaba, web sitenizdeki şu araçla ilgileniyorum:",
-    "cars.askprice": "Fiyat için sorun"
+    "cars.askprice": "Fiyat için sorun",
+    "vip.msg": "Merhaba, VIP transfer rezervasyonu yapmak istiyorum:",
+    "vip.f.flight": "Uçuş no:",
+    "vip.f.date": "Tarih / saat:",
+    "vip.f.pax": "Yolcu sayısı:",
+    "vip.f.dest": "Varış adresi:"
   };
   let lang = "tr";
 
@@ -182,6 +187,19 @@
   $$("[data-plan]").forEach(btn => btn.addEventListener("click", () => {
     const idx = planMap[btn.dataset.plan];
     if (idx !== undefined) select.selectedIndex = idx;
+  }));
+
+  // --- VIP transfer rezervasyon butonları → WhatsApp ---
+  $$("[data-vip]").forEach(btn => btn.addEventListener("click", () => {
+    const msg = [
+      t("vip.msg"),
+      `🚘 ${btn.dataset.vip}`,
+      `✈️ ${t("vip.f.flight")} `,
+      `📅 ${t("vip.f.date")} `,
+      `👥 ${t("vip.f.pax")} `,
+      `📍 ${t("vip.f.dest")} `
+    ].join("\n");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   }));
 
   // --- İletişim formu → WhatsApp ---
