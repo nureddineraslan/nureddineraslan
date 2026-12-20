@@ -1,6 +1,6 @@
 (() => {
   // === Ayarlar: kendi WhatsApp numaranızı buraya yazın (ülke koduyla, + ve boşluk olmadan) ===
-  const WHATSAPP_NUMBER = "37060000000";
+  const WHATSAPP_NUMBER = "37069100492";
 
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];

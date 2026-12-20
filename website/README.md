@@ -48,11 +48,15 @@ değişiklik 1 dakika içinde siteye otomatik yansır.
 - Aracı tamamen kaldırmak için: bloğunu silin.
 - Şu anki 3 araç **örnektir** (`ornek: true` → kartta "ÖRNEK" yazar). Gerçek ilanlarınızı ekleyince silin.
 
-## Yayına almadan önce düzenlenecekler
+## İletişim
+
+WhatsApp / telefon: **+370 691 00492** — değiştirmek için `assets/main.js` → `WHATSAPP_NUMBER`
+ve `index.html` içindeki `37069100492` geçen tüm yerler.
+
+## Henüz örnek olan bilgiler
 
 | Ne | Nerede |
 |---|---|
 | Şirket adı ("BalticWay") | `index.html` (logo, `<title>`, footer) |
-| WhatsApp numarası | `assets/main.js` → `WHATSAPP_NUMBER` ve `index.html` → `wa.me/...` linkleri |
-| Telefon, e-posta, adres | `index.html` → İletişim bölümü |
+| E-posta (şu an info@balticway.com), adres | `index.html` → İletişim bölümü ve footer |
 | Kiralama fiyatları (€180 / €220 / €29 — **örnek**) | `index.html` → fiyat kartları ve üstteki taksi kartı |
