@@ -22,6 +22,7 @@ window.I18N = {
     "cars.st.rezerve": "Reserved",
     "cars.st.satildi": "Sold",
     "cars.ask": "Ask on WhatsApp",
+    "cars.askprice": "Ask for price",
     "cars.sample": "SAMPLE",
     "cars.photos": "photos",
     "cars.nophoto": "Photo coming soon",

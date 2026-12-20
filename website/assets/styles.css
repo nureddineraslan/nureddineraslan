@@ -373,7 +373,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 .chip:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
 .chip.is-active { background: rgba(255,200,61,.14); border-color: rgba(255,200,61,.45); color: var(--accent); }
-.cars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.cars { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 380px)); justify-content: center; gap: 24px; }
 .car {
   border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); overflow: hidden;
   display: flex; flex-direction: column; transition: transform .3s, border-color .3s;
@@ -407,6 +407,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .car__tags span { font-size: 12px; font-weight: 600; color: var(--accent); background: rgba(255,200,61,.1); padding: 4px 10px; border-radius: 999px; }
 .car__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
 .car__price { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.car__price--ask { font-size: 16px; color: var(--accent); }
 .car__foot .btn { padding: 10px 16px; font-size: 14px; }
 .car__foot .btn .ico { width: 18px; height: 18px; }
 .cars__empty { text-align: center; color: var(--muted); padding: 40px 0; }
@@ -421,5 +422,4 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .lightbox__nav--next { right: 16px; top: 50%; transform: translateY(-50%); }
 .lightbox__count { position: absolute; bottom: 20px; color: var(--muted); font-size: 14px; }
 
-@media (max-width: 1080px) { .cars { grid-template-columns: repeat(2, 1fr); } }
-@media (max-width: 640px) { .cars { grid-template-columns: 1fr; } .lightbox { padding: 60px 10px; } }
+@media (max-width: 640px) { .lightbox { padding: 60px 10px; } }

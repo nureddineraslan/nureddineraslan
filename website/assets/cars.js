@@ -12,51 +12,39 @@
      fotolar : ["images/dosya1.jpg", "images/dosya2.jpg"]  (boş bırakılabilir)
      etiketler: ["Bolt/Uber uygun", "Taksi lisanslı"] gibi kısa notlar
      aciklama: kısa açıklama (isteğe bağlı)
-     ornek   : true ise kartta "ÖRNEK" yazar — gerçek ilanlarda bu satırı silin
+     ornek   : true ise kartta "ÖRNEK" yazar
+     plaka   : isteğe bağlı, WhatsApp mesajında aracı ayırt etmek için
+     yil / km / fiyat boş bırakılabilir ("" ) — kartta gösterilmez, fiyat yerine "Fiyat için sorun" yazar
 
    Bir aracı kaldırmak için bloğunu silin. Satıldıysa durum: "satildi" yapın.
    ===================================================================== */
 window.CARS = [
   {
-    ornek: true,
     marka: "Toyota",
-    model: "Prius+",
-    yil: 2018,
-    km: 185000,
+    model: "Prius",
+    plaka: "OBV 790",
+    yil: "",          // ör. 2012
+    km: "",           // ör. 185000
     yakit: "Hybrid",
     vites: "Otomatik",
-    fiyat: 11900,
+    fiyat: "",        // ör. 8900  (boşsa "Fiyat için sorun" yazar)
     durum: "satilik",
-    etiketler: ["Bolt/Uber uygun", "7 kişilik"],
-    aciklama: "Düzenli bakımlı, taksi olarak kullanıma hazır.",
-    fotolar: []
-  },
-  {
-    ornek: true,
-    marka: "Škoda",
-    model: "Octavia",
-    yil: 2020,
-    km: 142000,
-    yakit: "Benzin + LPG",
-    vites: "Otomatik",
-    fiyat: 13500,
-    durum: "rezerve",
     etiketler: ["Bolt/Uber uygun"],
-    aciklama: "Geniş bagaj, düşük yakıt maliyeti.",
-    fotolar: []
+    aciklama: "Siyah, LED gündüz farlı, sis farlı.",
+    fotolar: ["images/prius-obv790-1.jpg"]
   },
   {
-    ornek: true,
     marka: "Toyota",
-    model: "Corolla",
-    yil: 2021,
-    km: 98000,
+    model: "Prius",
+    plaka: "HHR 852",
+    yil: "",
+    km: "",
     yakit: "Hybrid",
     vites: "Otomatik",
-    fiyat: 16900,
+    fiyat: "",
     durum: "satilik",
-    etiketler: ["Bolt/Uber uygun", "Leasing ile de alınabilir"],
-    aciklama: "Garantili, tek sahibinden.",
-    fotolar: []
+    etiketler: ["Bolt/Uber uygun"],
+    aciklama: "Siyah, açık renk deri döşeme, alaşım jant.",
+    fotolar: ["images/prius-hhr852-1.jpg"]
   }
 ];
