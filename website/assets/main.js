@@ -55,7 +55,9 @@
   const fmtNum = n => Number(n).toLocaleString("de-DE");
   const carName = c => `${c.marka} ${c.model}${c.yil ? ` (${c.yil})` : ""}${c.plaka ? ` · ${c.plaka}` : ""}`;
   const has = v => v !== undefined && v !== null && v !== "";
-  const priceText = c => has(c.fiyat) ? `€${fmtNum(c.fiyat)}` : t("cars.askprice");
+  const priceText = c => has(c.fiyat)
+    ? `€${fmtNum(c.fiyat)}${c.fiyatEtiket ? ` ${t(c.fiyatEtiket)}` : ""}${c.odeme ? ` — ${t(c.odeme)}` : ""}`
+    : t("cars.askprice");
   const CAR_PH = '<svg viewBox="0 0 320 120"><path fill="currentColor" d="M20 82c0-10 6-16 18-18l42-8 34-26c8-6 16-8 26-8h70c12 0 20 4 28 12l26 24 34 6c12 2 18 8 18 18v10c0 4-3 6-6 6H26c-4 0-6-2-6-6z"/><circle cx="80" cy="96" r="18" fill="#0b0f1a"/><circle cx="246" cy="96" r="18" fill="#0b0f1a"/></svg>';
 
   function carCard(c) {
@@ -87,9 +89,10 @@
             ${has(c.vites) ? `<span>⚙️ ${esc(t(c.vites))}</span>` : ""}
             ${has(c.yil) ? `<span>📅 ${esc(c.yil)}</span>` : ""}
           </div>
+          ${c.odeme ? `<p class="car__pay">💳 ${esc(t(c.odeme))}</p>` : ""}
           ${tags}
           <div class="car__foot">
-            <span class="car__price${has(c.fiyat) ? "" : " car__price--ask"}">${esc(priceText(c))}</span>
+            <span class="car__price${has(c.fiyat) ? "" : " car__price--ask"}">${has(c.fiyat) ? `€${fmtNum(c.fiyat)}${c.fiyatEtiket ? ` <small>${esc(t(c.fiyatEtiket))}</small>` : ""}` : esc(t("cars.askprice"))}</span>
             ${askBtn}
           </div>
         </div>

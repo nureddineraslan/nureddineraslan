@@ -14,6 +14,8 @@
      aciklama: kısa açıklama (isteğe bağlı)
      ornek   : true ise kartta "ÖRNEK" yazar
      plaka   : isteğe bağlı, WhatsApp mesajında aracı ayırt etmek için
+     fiyatEtiket: fiyatın yanına küçük yazı, ör. "peşinat"
+     odeme   : ödeme notu, ör. "Kalanı aylık taksitle"
      yil / km / fiyat boş bırakılabilir ("" ) — kartta gösterilmez, fiyat yerine "Fiyat için sorun" yazar
 
    Bir aracı kaldırmak için bloğunu silin. Satıldıysa durum: "satildi" yapın.
@@ -23,20 +25,21 @@ window.CARS = [
     marka: "Toyota",
     model: "Prius",
     plaka: "OBV 790",
-    yil: "",          // ör. 2012
-    km: "",           // ör. 185000
+    yil: 2009,
+    km: 320000,
     yakit: "Hybrid",
     vites: "Otomatik",
-    fiyat: "",        // ör. 8900  (boşsa "Fiyat için sorun" yazar)
+    fiyat: 4500,
+    fiyatEtiket: "peşinat",          // fiyatın yanına küçük yazı (isteğe bağlı)
+    odeme: "Kalanı aylık taksitle",  // ödeme notu (isteğe bağlı)
     durum: "satilik",
-    etiketler: ["Bolt/Uber uygun"],
+    etiketler: ["Bolt/Uber uygun", "Taksitle ödeme"],
     aciklama: "Siyah, LED gündüz farlı, sis farlı.",
     fotolar: ["images/prius-obv790-1.jpg"]
   },
   {
     marka: "Toyota",
     model: "Prius",
-    plaka: "HHR 852",
     yil: "",
     km: "",
     yakit: "Hybrid",
@@ -45,6 +48,6 @@ window.CARS = [
     durum: "satilik",
     etiketler: ["Bolt/Uber uygun"],
     aciklama: "Siyah, açık renk deri döşeme, alaşım jant.",
-    fotolar: ["images/prius-hhr852-1.jpg"]
+    fotolar: ["images/prius-balticway-1.jpg"]
   }
 ];
