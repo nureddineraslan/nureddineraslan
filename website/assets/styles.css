@@ -71,7 +71,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1a1203; font-weight: 800;
 }
 .logo__text b { color: var(--accent); font-weight: 800; }
-.nav__links { display: flex; gap: 30px; font-size: 15px; font-weight: 500; color: var(--muted); }
+.nav__links { display: flex; gap: 24px; font-size: 15px; font-weight: 500; color: var(--muted); }
 .nav__links a { transition: color .2s; }
 .nav__links a:hover { color: var(--text); }
 .nav__cta-mobile { display: none; }
@@ -364,3 +364,62 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .reqs { padding: 28px 24px; }
   .footer__cols { gap: 40px; }
 }
+
+/* ---------- Satılık Araçlar ---------- */
+.cars__filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; margin: -24px 0 36px; }
+.chip {
+  font: inherit; font-size: 14px; font-weight: 600; padding: 9px 18px; border-radius: 999px; cursor: pointer;
+  background: var(--surface); border: 1px solid var(--border); color: var(--muted); transition: .2s;
+}
+.chip:hover { color: var(--text); border-color: rgba(255,255,255,.2); }
+.chip.is-active { background: rgba(255,200,61,.14); border-color: rgba(255,200,61,.45); color: var(--accent); }
+.cars { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+.car {
+  border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); overflow: hidden;
+  display: flex; flex-direction: column; transition: transform .3s, border-color .3s;
+}
+.car:hover { transform: translateY(-6px); border-color: rgba(255,200,61,.35); }
+.car.is-sold { opacity: .6; }
+.car__media {
+  position: relative; aspect-ratio: 16 / 10; background: linear-gradient(160deg, #1a2238, #0f1424);
+  display: grid; place-items: center; overflow: hidden; border: 0; padding: 0; width: 100%; cursor: pointer; color: inherit; font: inherit;
+}
+.car__media img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s; }
+.car:hover .car__media img { transform: scale(1.05); }
+.car__media[disabled] { cursor: default; }
+.car__ph { display: grid; justify-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.car__ph svg { width: 140px; opacity: .55; }
+.car__status, .car__sample, .car__count {
+  position: absolute; font-size: 12px; font-weight: 800; padding: 5px 11px; border-radius: 999px; letter-spacing: .02em;
+}
+.car__status { top: 14px; left: 14px; background: var(--green); color: #052e1c; }
+.car__status--rezerve { background: var(--accent); color: #1a1203; }
+.car__status--satildi { background: #f87171; color: #3b0808; }
+.car__sample { top: 14px; right: 14px; background: rgba(0,0,0,.6); color: #fff; border: 1px dashed rgba(255,255,255,.4); }
+.car__count { bottom: 14px; right: 14px; background: rgba(0,0,0,.6); color: #fff; font-weight: 600; }
+.car__body { padding: 22px 24px 24px; display: flex; flex-direction: column; flex: 1; }
+.car__title { font-size: 19px; margin-bottom: 4px; }
+.car__title small { color: var(--muted); font-weight: 500; font-size: 15px; }
+.car__desc { color: var(--muted); font-size: 14px; margin: 4px 0 14px; }
+.car__specs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+.car__specs span { font-size: 13.5px; background: var(--surface-2); border-radius: 10px; padding: 7px 10px; }
+.car__tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px; }
+.car__tags span { font-size: 12px; font-weight: 600; color: var(--accent); background: rgba(255,200,61,.1); padding: 4px 10px; border-radius: 999px; }
+.car__foot { margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+.car__price { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.car__foot .btn { padding: 10px 16px; font-size: 14px; }
+.car__foot .btn .ico { width: 18px; height: 18px; }
+.cars__empty { text-align: center; color: var(--muted); padding: 40px 0; }
+
+.lightbox { position: fixed; inset: 0; z-index: 100; background: rgba(5,8,15,.94); display: grid; place-items: center; padding: 60px 70px; }
+.lightbox[hidden] { display: none; }
+.lightbox img { max-width: 100%; max-height: 82vh; border-radius: 14px; }
+.lightbox button { position: absolute; background: rgba(255,255,255,.1); border: 0; color: #fff; cursor: pointer; border-radius: 50%; width: 48px; height: 48px; font-size: 30px; line-height: 1; }
+.lightbox button:hover { background: rgba(255,255,255,.2); }
+.lightbox__close { top: 18px; right: 18px; }
+.lightbox__nav--prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox__nav--next { right: 16px; top: 50%; transform: translateY(-50%); }
+.lightbox__count { position: absolute; bottom: 20px; color: var(--muted); font-size: 14px; }
+
+@media (max-width: 1080px) { .cars { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 640px) { .cars { grid-template-columns: 1fr; } .lightbox { padding: 60px 10px; } }

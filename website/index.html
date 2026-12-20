@@ -46,6 +46,7 @@
       <nav class="nav__links" id="navLinks">
         <a href="#services" data-i18n="nav.services">Hizmetler</a>
         <a href="#drivers" data-i18n="nav.drivers">Bolt & Uber</a>
+        <a href="#cars" data-i18n="nav.cars">Satılık Araçlar</a>
         <a href="#transfer" data-i18n="nav.transfer">Transfer & Tur</a>
         <a href="#immigration" data-i18n="nav.immigration">Oturum & Çalışma</a>
         <a href="#faq" data-i18n="nav.faq">SSS</a>
@@ -271,6 +272,34 @@
       </div>
     </section>
 
+    <!-- SATILIK ARAÇLAR (liste: assets/cars.js) -->
+    <section class="section" id="cars">
+      <div class="container">
+        <div class="section__head reveal">
+          <span class="eyebrow" data-i18n="cars.eyebrow">Satılık Araçlar</span>
+          <h2 data-i18n="cars.title">Bolt & Uber'e hazır araçlar, satışta</h2>
+          <p data-i18n="cars.lead">Bakımlı, kontrol edilmiş araçlarımızı peşin veya leasing ile satın alın. Beğendiğiniz aracı tek tıkla WhatsApp'tan sorun.</p>
+        </div>
+        <div class="cars__filters reveal" id="carFilters" role="tablist">
+          <button class="chip is-active" data-filter="all" data-i18n="cars.f.all">Tümü</button>
+          <button class="chip" data-filter="satilik" data-i18n="cars.f.sale">Satışta</button>
+          <button class="chip" data-filter="rezerve" data-i18n="cars.f.reserved">Rezerve</button>
+          <button class="chip" data-filter="satildi" data-i18n="cars.f.sold">Satıldı</button>
+        </div>
+        <div class="cars" id="carsGrid"></div>
+        <p class="cars__empty" id="carsEmpty" hidden data-i18n="cars.empty">Şu an bu kategoride araç yok. Yeni araçlar için bize WhatsApp'tan yazın.</p>
+      </div>
+    </section>
+
+    <!-- Fotoğraf galerisi -->
+    <div class="lightbox" id="lightbox" hidden>
+      <button class="lightbox__close" aria-label="Kapat">&times;</button>
+      <button class="lightbox__nav lightbox__nav--prev" aria-label="Önceki">&#8249;</button>
+      <img alt="" id="lightboxImg" />
+      <button class="lightbox__nav lightbox__nav--next" aria-label="Sonraki">&#8250;</button>
+      <span class="lightbox__count" id="lightboxCount"></span>
+    </div>
+
     <!-- TRANSFER & TOURS -->
     <section class="section" id="transfer">
       <div class="container split">
@@ -418,6 +447,7 @@
                 <option data-i18n="sv.trp.t">Litvanya Oturum Kartı</option>
                 <option data-i18n="sv.work.t">Avrupa'da Çalışma Oturumu</option>
                 <option data-i18n="sv.code95.t">Code 95 Belgesi</option>
+                <option data-i18n="cars.option">Araç Satın Alma</option>
               </select>
             </label>
             <label><span data-i18n="ct.msg">Mesajınız</span><textarea name="message" rows="4"></textarea></label>
@@ -440,6 +470,7 @@
           <h4 data-i18n="ft.services">Hizmetler</h4>
           <a href="#drivers" data-i18n="sv.taxi.t">Bolt & Uber Taksi Kiralama</a>
           <a href="#drivers" data-i18n="sv.lease.t">Leasing</a>
+          <a href="#cars" data-i18n="nav.cars">Satılık Araçlar</a>
           <a href="#transfer" data-i18n="sv.airport.t">Havalimanı Karşılama</a>
           <a href="#immigration" data-i18n="sv.trp.t">Litvanya Oturum Kartı</a>
         </div>
@@ -459,6 +490,7 @@
 
   <a href="https://wa.me/37060000000" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico"><use href="#i-wa"/></svg></a>
 
+  <script src="assets/cars.js"></script>
   <script src="assets/i18n.js"></script>
   <script src="assets/main.js"></script>
 </body>
