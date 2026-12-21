@@ -60,7 +60,7 @@ window.CARS = [
     fiyat: 6900,
     durum: "rezerve",
     etiketler: ["Bolt/Uber uygun"],
-    aciklama: "Beyaz.",
-    fotolar: []   // fotoğraf gelince: ["images/prius-beyaz-1.jpg"]
+    aciklama: "Beyaz, sis farlı.",
+    fotolar: ["images/prius-beyaz-1.jpg"]
   }
 ];
