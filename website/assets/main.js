@@ -67,7 +67,7 @@
     const media = photos.length
       ? `<img src="${esc(photos[0])}" alt="${esc(carName(c))}" loading="lazy" />`
       : `<span class="car__ph">${CAR_PH}<span>${esc(t("cars.nophoto"))}</span></span>`;
-    const waText = `${t("cars.msg")}\n🚗 ${carName(c)}\n💶 ${priceText(c)}`;
+    const waText = `${t("cars.msg")}\n${t("wa.car")} ${carName(c)}\n${t("wa.price")} ${priceText(c)}`;
     const askBtn = st === "satildi" ? "" :
       `<a class="btn btn--primary" target="_blank" rel="noopener" href="https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(waText)}"><svg class="ico"><use href="#i-wa"/></svg>${esc(t("cars.ask"))}</a>`;
     const tags = (c.etiketler || []).length
@@ -100,7 +100,9 @@
   }
 
   function renderCars() {
-    const list = (window.CARS || []).filter(c => carFilter === "all" || c.durum === carFilter);
+    const order = { satilik: 0, rezerve: 1, satildi: 2 };
+    const list = (window.CARS || []).filter(c => carFilter === "all" || c.durum === carFilter)
+      .sort((a, b) => (order[a.durum] ?? 0) - (order[b.durum] ?? 0));
     carsEmpty.hidden = list.length > 0;
     carsGrid.innerHTML = list.map(carCard).join("");
   }
@@ -159,7 +161,14 @@
     "vip.f.flight": "Uçuş no:",
     "vip.f.date": "Tarih / saat:",
     "vip.f.pax": "Yolcu sayısı:",
-    "vip.f.dest": "Varış adresi:"
+    "vip.f.dest": "Varış adresi:",
+    "wa.car": "Araç:",
+    "wa.price": "Fiyat:",
+    "wa.vehicle": "Araç sınıfı:",
+    "wa.name": "Ad Soyad:",
+    "wa.phone": "Telefon:",
+    "wa.service": "Hizmet:",
+    "wa.message": "Mesaj:"
   };
   let lang = "tr";
 
@@ -193,11 +202,11 @@
   $$("[data-vip]").forEach(btn => btn.addEventListener("click", () => {
     const msg = [
       t("vip.msg"),
-      `🚘 ${btn.dataset.vip}`,
-      `✈️ ${t("vip.f.flight")} `,
-      `📅 ${t("vip.f.date")} `,
-      `👥 ${t("vip.f.pax")} `,
-      `📍 ${t("vip.f.dest")} `
+      `${t("wa.vehicle")} ${btn.dataset.vip}`,
+      `${t("vip.f.flight")} `,
+      `${t("vip.f.date")} `,
+      `${t("vip.f.pax")} `,
+      `${t("vip.f.dest")} `
     ].join("\n");
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   }));
@@ -221,10 +230,10 @@
     const service = select.options[select.selectedIndex].textContent;
     const msg = [
       lang === "tr" ? "Merhaba, web sitenizden ulaşıyorum." : "Hello, I'm contacting you from your website.",
-      `👤 ${name}`,
-      `📞 ${phone}`,
-      `🛠 ${service}`,
-      data.get("message").trim() && `💬 ${data.get("message").trim()}`
+      `${t("wa.name")} ${name}`,
+      `${t("wa.phone")} ${phone}`,
+      `${t("wa.service")} ${service}`,
+      data.get("message").trim() && `${t("wa.message")} ${data.get("message").trim()}`
     ].filter(Boolean).join("\n");
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   });

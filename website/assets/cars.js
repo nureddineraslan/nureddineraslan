@@ -44,10 +44,23 @@ window.CARS = [
     km: 310000,
     yakit: "Hybrid",
     vites: "Otomatik",
-    fiyat: 4500,
-    durum: "satilik",
+    fiyat: 7500,
+    durum: "satildi",
     etiketler: ["Bolt/Uber uygun"],
     aciklama: "Siyah, açık renk deri döşeme, alaşım jant.",
     fotolar: ["images/prius-balticway-1.jpg"]
+  },
+  {
+    marka: "Toyota",
+    model: "Prius",
+    yil: 2013,
+    km: 280000,
+    yakit: "Hybrid",
+    vites: "Otomatik",
+    fiyat: 6900,
+    durum: "rezerve",
+    etiketler: ["Bolt/Uber uygun"],
+    aciklama: "Beyaz.",
+    fotolar: []   // fotoğraf gelince: ["images/prius-beyaz-1.jpg"]
   }
 ];
