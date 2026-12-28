@@ -62,6 +62,23 @@
       <circle cx="72" cy="100" r="17" fill="#05070c"/><circle cx="72" cy="100" r="8" fill="#9aa4b8"/>
       <circle cx="258" cy="100" r="17" fill="#05070c"/><circle cx="258" cy="100" r="8" fill="#9aa4b8"/>
     </symbol>
+    <symbol id="v-truck" viewBox="0 0 640 210">
+                <defs>
+                  <linearGradient id="trailerG2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#c9d0de"/></linearGradient>
+                  <linearGradient id="cabG2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
+                </defs>
+                <ellipse cx="320" cy="188" rx="300" ry="8" fill="#000" opacity=".45"/>
+                <rect x="18" y="34" width="404" height="122" rx="8" fill="url(#trailerG2)"/>
+                <rect x="18" y="120" width="404" height="10" fill="#ff9f1c"/>
+                <text x="220" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#0b0f1a" letter-spacing="1">PAX<tspan fill="#ff9f1c">GLOBAL</tspan></text>
+                <path d="M432 72h86c11 0 19 5 25 14l30 44c3 5 5 10 5 16v14H432z" fill="url(#cabG2)"/>
+                <path d="M520 84h12c7 0 11 3 15 9l20 30h-47z" fill="#0b0f1a" opacity=".85"/>
+                <rect x="440" y="84" width="60" height="34" rx="4" fill="#0b0f1a" opacity=".18"/>
+                <rect x="566" y="140" width="14" height="7" rx="3" fill="#fff"/>
+                <rect x="14" y="156" width="570" height="10" rx="3" fill="#0b0f1a"/>
+                <g fill="#0b0f1a"><circle cx="76" cy="172" r="19"/><circle cx="124" cy="172" r="19"/><circle cx="330" cy="172" r="19"/><circle cx="378" cy="172" r="19"/><circle cx="470" cy="172" r="19"/><circle cx="548" cy="172" r="19"/></g>
+                <g fill="#9aa4b8"><circle cx="76" cy="172" r="8"/><circle cx="124" cy="172" r="8"/><circle cx="330" cy="172" r="8"/><circle cx="378" cy="172" r="8"/><circle cx="470" cy="172" r="8"/><circle cx="548" cy="172" r="8"/></g>
+              </symbol>
     <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7c.1.2 1.9 2.9 4.6 4 1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></symbol>
   </svg>
 
@@ -113,58 +130,39 @@
             <a href="#tir" class="btn btn--ghost btn--lg"><svg class="ico"><use href="#i-truck"/></svg><span data-i18n="hero.cta2">Tır Şoförü Ol</span></a>
           </div>
           <ul class="hero__trust">
-            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t1">Bolt & Uber'e uygun araçlar</span></li>
+            <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t1">Tır şoförlüğü ile Avrupa'da oturum</span></li>
             <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t2">Türkçe · English · Русский destek</span></li>
             <li><svg class="ico"><use href="#i-check"/></svg><span data-i18n="hero.t3">Şeffaf fiyat, gizli ücret yok</span></li>
           </ul>
         </div>
 
         <div class="hero__visual reveal" aria-hidden="true">
-          <div class="card-float card-float--main glass">
+          <div class="card-float card-float--main glass hero-truck">
             <div class="cf__head">
-              <span class="cf__tag" data-i18n="hero.card.tag">Haftalık Kiralama</span>
-              <span class="cf__status"><i></i><span data-i18n="hero.card.status">Hazır</span></span>
+              <span class="cf__tag" data-i18n="hero.card.tag">Tır Şoförlüğü · Avrupa</span>
+              <span class="cf__status"><i></i><span data-i18n="hero.card.status">Ön değerlendirme ücretsiz</span></span>
             </div>
-            <div class="cf__car">
-              <svg viewBox="0 0 320 120" class="car-svg">
-                <defs>
-                  <linearGradient id="carBody" x1="0" x2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
-                </defs>
-                <ellipse cx="160" cy="108" rx="140" ry="8" fill="#000" opacity=".35"/>
-                <path d="M20 82c0-10 6-16 18-18l42-8 34-26c8-6 16-8 26-8h70c12 0 20 4 28 12l26 24 34 6c12 2 18 8 18 18v10c0 4-3 6-6 6H26c-4 0-6-2-6-6z" fill="url(#carBody)"/>
-                <path d="M122 34c6-5 12-6 20-6h28v30h-78zM180 28h22c9 0 14 3 20 9l20 21h-62z" fill="#0b0f1a" opacity=".82"/>
-                <rect x="140" y="66" width="44" height="4" rx="2" fill="#0b0f1a" opacity=".3"/>
-                <circle cx="80" cy="96" r="20" fill="#0b0f1a"/><circle cx="80" cy="96" r="9" fill="#9aa4b8"/>
-                <circle cx="246" cy="96" r="20" fill="#0b0f1a"/><circle cx="246" cy="96" r="9" fill="#9aa4b8"/>
-                <rect x="286" y="70" width="14" height="6" rx="3" fill="#fff" opacity=".9"/>
-                <rect x="150" y="12" width="30" height="10" rx="3" fill="#0b0f1a"/><text x="165" y="20" font-size="7" font-weight="700" fill="#ffd23f" text-anchor="middle" font-family="sans-serif">TAXI</text>
-              </svg>
+            <div class="hero-truck__img">
+              <svg viewBox="0 0 640 210"><use href="#v-truck"/></svg>
+              <div class="tir__road"></div>
             </div>
             <div class="cf__row">
-              <div><small data-i18n="hero.card.model">Model</small><b>Toyota Prius+</b></div>
-              <div><small data-i18n="hero.card.fuel">Yakıt</small><b>Hybrid</b></div>
-              <div><small data-i18n="hero.card.price">Haftalık</small><b>€180</b></div>
+              <div><small data-i18n="hero.card.model">Ehliyet</small><b>C / CE</b></div>
+              <div><small data-i18n="hero.card.fuel">Belge</small><b>Code 95</b></div>
+              <div><small data-i18n="hero.card.price">Oturum</small><b data-i18n="hero.card.trp">Litvanya TRP</b></div>
             </div>
           </div>
           <div class="card-float card-float--a glass">
-            <span class="cf-ico"><svg class="ico"><use href="#i-truck"/></svg></span>
-            <div><b data-i18n="hero.fa.title">Tır Şoförlüğü</b><small data-i18n="hero.fa.sub">Oturum + Code 95</small></div>
+            <span class="cf-ico"><svg class="ico"><use href="#i-id"/></svg></span>
+            <div><b data-i18n="hero.fa.title">Çalışma İzni</b><small data-i18n="hero.fa.sub">+ Oturum kartı</small></div>
           </div>
           <div class="card-float card-float--b glass">
-            <span class="cf-ico cf-ico--green"><svg class="ico"><use href="#i-plane"/></svg></span>
-            <div><b>VNO → Vilnius</b><small data-i18n="hero.fb.sub">Karşılama 24/7</small></div>
+            <span class="cf-ico cf-ico--green"><svg class="ico"><use href="#i-check"/></svg></span>
+            <div><b>Code 95</b><small data-i18n="hero.fb.sub">Eğitim & sınav</small></div>
           </div>
         </div>
       </div>
 
-      <div class="container">
-        <div class="stats reveal">
-          <div class="stat"><b>8</b><span data-i18n="stats.s1">farklı hizmet alanı</span></div>
-          <div class="stat"><b>24/7</b><span data-i18n="stats.s2">havalimanı karşılama</span></div>
-          <div class="stat"><b>3</b><span data-i18n="stats.s3">dilde destek</span></div>
-          <div class="stat"><b>1</b><span data-i18n="stats.s4">muhatap, uçtan uca süreç</span></div>
-        </div>
-      </div>
     </section>
 
     <!-- ÖNE ÇIKAN: TIR ŞOFÖRLÜĞÜ İLE OTURUM & CODE 95 -->
@@ -185,30 +183,28 @@
             </div>
           </div>
 
-          <div class="tir__visual reveal" aria-hidden="true">
-            <div class="tir__truck-card">
-              <svg class="tir__truck" viewBox="0 0 640 210">
-                <defs>
-                  <linearGradient id="trailerG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#c9d0de"/></linearGradient>
-                  <linearGradient id="cabG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/></linearGradient>
-                </defs>
-                <ellipse cx="320" cy="188" rx="300" ry="8" fill="#000" opacity=".45"/>
-                <rect x="18" y="34" width="404" height="122" rx="8" fill="url(#trailerG)"/>
-                <rect x="18" y="120" width="404" height="10" fill="#ff9f1c"/>
-                <text x="220" y="96" text-anchor="middle" font-family="Plus Jakarta Sans, Arial, sans-serif" font-size="40" font-weight="800" fill="#0b0f1a" letter-spacing="1">PAX<tspan fill="#ff9f1c">GLOBAL</tspan></text>
-                <path d="M432 72h86c11 0 19 5 25 14l30 44c3 5 5 10 5 16v14H432z" fill="url(#cabG)"/>
-                <path d="M520 84h12c7 0 11 3 15 9l20 30h-47z" fill="#0b0f1a" opacity=".85"/>
-                <rect x="440" y="84" width="60" height="34" rx="4" fill="#0b0f1a" opacity=".18"/>
-                <rect x="566" y="140" width="14" height="7" rx="3" fill="#fff"/>
-                <rect x="14" y="156" width="570" height="10" rx="3" fill="#0b0f1a"/>
-                <g fill="#0b0f1a"><circle cx="76" cy="172" r="19"/><circle cx="124" cy="172" r="19"/><circle cx="330" cy="172" r="19"/><circle cx="378" cy="172" r="19"/><circle cx="470" cy="172" r="19"/><circle cx="548" cy="172" r="19"/></g>
-                <g fill="#9aa4b8"><circle cx="76" cy="172" r="8"/><circle cx="124" cy="172" r="8"/><circle cx="330" cy="172" r="8"/><circle cx="378" cy="172" r="8"/><circle cx="470" cy="172" r="8"/><circle cx="548" cy="172" r="8"/></g>
-              </svg>
-              <div class="tir__road"></div>
-            </div>
-            <div class="tir__chip tir__chip--1"><svg class="ico"><use href="#i-check"/></svg>Code 95</div>
-            <div class="tir__chip tir__chip--2"><svg class="ico"><use href="#i-id"/></svg><span data-i18n="tir.chip2">Çalışma izni + Oturum</span></div>
-            <div class="tir__chip tir__chip--3"><svg class="ico"><use href="#i-file"/></svg><span data-i18n="tir.chip3">C / CE ehliyet</span></div>
+          <div class="tir__visual reveal">
+            <figure class="c95">
+              <figcaption class="c95__cap" data-i18n="c95.cap">Code 95 ehliyette nasıl görünür?</figcaption>
+              <div class="c95__card" aria-label="Code 95 örnek ehliyet görseli">
+                <div class="c95__watermark" data-i18n="c95.wm">ÖRNEK</div>
+                <div class="c95__top">
+                  <span class="c95__eu"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="#ffcc00"><circle cx="32.0" cy="20.0" r="1.9"/><circle cx="30.4" cy="26.0" r="1.9"/><circle cx="26.0" cy="30.4" r="1.9"/><circle cx="20.0" cy="32.0" r="1.9"/><circle cx="14.0" cy="30.4" r="1.9"/><circle cx="9.6" cy="26.0" r="1.9"/><circle cx="8.0" cy="20.0" r="1.9"/><circle cx="9.6" cy="14.0" r="1.9"/><circle cx="14.0" cy="9.6" r="1.9"/><circle cx="20.0" cy="8.0" r="1.9"/><circle cx="26.0" cy="9.6" r="1.9"/><circle cx="30.4" cy="14.0" r="1.9"/></g></svg><b>LT</b></span>
+                  <span class="c95__title" data-i18n="c95.title">Sürücü belgesi · arka yüz</span>
+                </div>
+                <table class="c95__table">
+                  <thead><tr><th>9.</th><th>10.</th><th>11.</th><th>12.</th></tr></thead>
+                  <tbody>
+                    <tr><td>B</td><td>01.01.20</td><td>01.01.35</td><td></td></tr>
+                    <tr><td>C1</td><td>01.01.22</td><td>01.01.27</td><td></td></tr>
+                    <tr class="is-hl"><td>C</td><td>01.01.22</td><td>01.01.27</td><td><mark>95</mark> 01.01.30</td></tr>
+                    <tr class="is-hl"><td>CE</td><td>01.01.23</td><td>01.01.27</td><td><mark>95</mark> 01.01.30</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="c95__note"><svg class="ico"><use href="#i-check"/></svg><span data-i18n="c95.note">Code 95, ehliyetinizin arka yüzünde 12. sütunda, C / CE kategorilerinin yanına işlenir ve 5 yıl geçerlidir. Kurs ve sınav kaydından belgenin işlenmesine kadar süreci biz takip ediyoruz.</span></p>
+              <p class="c95__disc" data-i18n="c95.disc">Görsel temsilidir; gerçek belge değildir.</p>
+            </figure>
           </div>
         </div>
 
@@ -267,6 +263,12 @@
     <!-- SERVICES -->
     <section class="section" id="services">
       <div class="container">
+        <div class="stats stats--top reveal">
+          <div class="stat"><b>8</b><span data-i18n="stats.s1">farklı hizmet alanı</span></div>
+          <div class="stat"><b>24/7</b><span data-i18n="stats.s2">havalimanı karşılama</span></div>
+          <div class="stat"><b>3</b><span data-i18n="stats.s3">dilde destek</span></div>
+          <div class="stat"><b>1</b><span data-i18n="stats.s4">muhatap, uçtan uca süreç</span></div>
+        </div>
         <div class="section__head reveal">
           <span class="eyebrow" data-i18n="services.eyebrow">Hizmetlerimiz</span>
           <h2 data-i18n="services.title">İhtiyacınız olan her şey, tek çatı altında</h2>
