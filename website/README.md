@@ -50,8 +50,8 @@ değişiklik 1 dakika içinde siteye otomatik yansır.
 
 ## İletişim
 
-WhatsApp / telefon: **+370 691 00492** — değiştirmek için `assets/main.js` → `WHATSAPP_NUMBER`
-ve `index.html` içindeki `37069100492` geçen tüm yerler.
+WhatsApp / telefon: **+370 622 83541** — değiştirmek için `assets/main.js` → `WHATSAPP_NUMBER`
+ve `index.html` içindeki `37062283541` geçen tüm yerler.
 
 ## Henüz örnek olan bilgiler
 
