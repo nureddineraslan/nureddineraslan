@@ -634,3 +634,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .c95__table { font-size: 12px; }
   .c95__table td, .c95__table th { padding: 6px 5px; }
 }
+
+/* ---------- Logo görseli ---------- */
+.logo__img { display: block; height: 40px; width: auto; }
+.logo__img--footer { height: 44px; }
+@media (max-width: 600px) { .logo__img { height: 32px; } }

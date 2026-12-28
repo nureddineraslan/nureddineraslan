@@ -17,6 +17,7 @@ değişiklik 1 dakika içinde siteye otomatik yansır.
 | `assets/i18n.js` | İngilizce çeviriler |
 | `assets/main.js` | WhatsApp numarası (`WHATSAPP_NUMBER`) ve sayfa kodu |
 | `assets/styles.css` | Tasarım |
+| `assets/logo.png` / `logo-light.png` | Logo (koyu zemin için beyaz yazılı / açık zemin için orijinal renkli, ikisi de şeffaf) |
 
 ## Yeni satılık araç eklemek (GitHub sitesinden, program kurmadan)
 
