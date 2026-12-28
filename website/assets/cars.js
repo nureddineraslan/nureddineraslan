@@ -48,7 +48,7 @@ window.CARS = [
     durum: "satildi",
     etiketler: ["Bolt/Uber uygun"],
     aciklama: "Siyah, açık renk deri döşeme, alaşım jant.",
-    fotolar: ["images/prius-balticway-1.jpg"]
+    fotolar: ["images/prius-siyah-2013-1.jpg"]
   },
   {
     marka: "Toyota",
@@ -61,6 +61,6 @@ window.CARS = [
     durum: "rezerve",
     etiketler: ["Bolt/Uber uygun"],
     aciklama: "Beyaz, sis farlı.",
-    fotolar: ["images/prius-beyaz-1.jpg"]
+    fotolar: ["images/prius-beyaz-2013-1.jpg"]
   }
 ];

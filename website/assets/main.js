@@ -162,6 +162,12 @@
     "vip.f.date": "Tarih / saat:",
     "vip.f.pax": "Yolcu sayısı:",
     "vip.f.dest": "Varış adresi:",
+    "tir.msg": "Merhaba, Avrupa'da tır şoförlüğü ve oturum için ön değerlendirme istiyorum:",
+    "tir.f.name": "Ad Soyad:",
+    "tir.f.lic": "Ehliyet sınıfı (C / CE):",
+    "tir.f.exp": "Tır deneyimi (yıl):",
+    "tir.f.c95": "Code 95 var mı:",
+    "tir.f.country": "Uyruk / bulunduğum ülke:",
     "wa.car": "Araç:",
     "wa.price": "Fiyat:",
     "wa.vehicle": "Araç sınıfı:",
@@ -192,10 +198,16 @@
 
   // --- Plan butonları formdaki hizmeti seçsin ---
   const select = $("#serviceSelect");
-  const planMap = { "Taksi Kiralama": 0, "Leasing": 1, "Rent a Car": 2, "Havalimanı Transfer / Tur": 3 };
+  const planMap = { "Taksi Kiralama": 1, "Leasing": 2, "Rent a Car": 3, "Havalimanı Transfer / Tur": 4 };
   $$("[data-plan]").forEach(btn => btn.addEventListener("click", () => {
     const idx = planMap[btn.dataset.plan];
     if (idx !== undefined) select.selectedIndex = idx;
+  }));
+
+  // --- Tır şoförlüğü ön başvuru → WhatsApp ---
+  $$("[data-tir]").forEach(btn => btn.addEventListener("click", () => {
+    const msg = [t("tir.msg"), "", ...["name", "lic", "exp", "c95", "country"].map(k => `${t("tir.f." + k)} `)].join("\n");
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
   }));
 
   // --- VIP transfer rezervasyon butonları → WhatsApp ---

@@ -1,8 +1,8 @@
-# BalticWay — Web Sitesi
+# Pax Global — Web Sitesi (paxglb.com)
 
-Vilnius / Litvanya merkezli; Bolt & Uber taksi kiralama, leasing, rent a car, satılık araçlar,
+Vilnius / Litvanya merkezli; tır şoförlüğü ile Avrupa'da oturum, Code 95, Bolt & Uber taksi kiralama, leasing, rent a car, satılık araçlar,
 havalimanı karşılama ve turlar, Litvanya oturum kartı, Avrupa'da çalışma izni ve Code 95 hizmetleri için
-modern, mobil uyumlu tek sayfalık site.
+modern, mobil uyumlu tek sayfalık site. Öne çıkan hizmet: **tır şoförlüğü ile Avrupa'da oturum ve Code 95**.
 
 Saf HTML + CSS + JS — derleme gerekmez. Bu depo Netlify'a bağlıdır: GitHub'a yapılan her
 değişiklik 1 dakika içinde siteye otomatik yansır.
@@ -46,7 +46,7 @@ değişiklik 1 dakika içinde siteye otomatik yansır.
 
 - Araç satıldıysa: `durum: "satildi"` yapın (kart soluk görünür, WhatsApp butonu kalkar).
 - Aracı tamamen kaldırmak için: bloğunu silin.
-- Şu anki 3 araç **örnektir** (`ornek: true` → kartta "ÖRNEK" yazar). Gerçek ilanlarınızı ekleyince silin.
+- `ornek: true` yazan bir ilanın kartında "ÖRNEK" etiketi görünür (deneme ilanları için).
 
 ## İletişim
 
@@ -57,6 +57,5 @@ ve `index.html` içindeki `37069100492` geçen tüm yerler.
 
 | Ne | Nerede |
 |---|---|
-| Şirket adı ("BalticWay") | `index.html` (logo, `<title>`, footer) |
-| E-posta (şu an info@balticway.com), adres | `index.html` → İletişim bölümü ve footer |
+| E-posta (şu an info@paxglb.com — Hostinger'de kurulması gerekiyor), adres | `index.html` → İletişim bölümü ve footer |
 | Kiralama fiyatları (€180 / €220 / €29 — **örnek**) | `index.html` → fiyat kartları ve üstteki taksi kartı |

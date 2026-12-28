@@ -475,3 +475,111 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .vip__included { padding: 28px 22px; }
   .vip__included ul { grid-template-columns: 1fr; }
 }
+
+/* ---------- Öne çıkan: Tır şoförlüğü ---------- */
+.nav__links a.nav__hot { color: var(--accent); font-weight: 700; }
+.tir { overflow: hidden; border-block: 1px solid rgba(255,159,28,.25); }
+.tir__bg {
+  position: absolute; inset: 0; z-index: -1;
+  background:
+    radial-gradient(60% 50% at 85% 20%, rgba(255,159,28,.18), transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgba(79,70,229,.18), transparent 70%),
+    linear-gradient(180deg, #0f1528, #0b0f1a);
+}
+.tir__top { display: grid; grid-template-columns: 1.05fr .95fr; gap: 56px; align-items: center; }
+.tir__badge {
+  display: inline-flex; align-items: center; gap: 10px; padding: 8px 16px; border-radius: 999px;
+  background: rgba(255,159,28,.14); border: 1px solid rgba(255,159,28,.4); color: var(--accent);
+  font-size: 13px; font-weight: 800; letter-spacing: .02em;
+}
+.tir__badge .ico { width: 18px; height: 18px; }
+.tir__title { font-size: clamp(34px, 4.8vw, 58px); font-weight: 800; margin: 22px 0 18px; }
+.tir__title span { display: block; }
+.tir__lead { font-size: 17.5px; color: var(--muted); max-width: 580px; }
+.tir__ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+.tir__visual { position: relative; padding: 30px 10px; }
+.tir__truck-card {
+  position: relative; border-radius: 26px; padding: 40px 26px 30px; overflow: hidden;
+  background: linear-gradient(160deg, rgba(255,255,255,.08), rgba(255,255,255,.02)); border: 1px solid var(--border); box-shadow: var(--shadow);
+}
+.tir__truck { width: 100%; height: auto; position: relative; z-index: 1; animation: truckBob 3s ease-in-out infinite; }
+.tir__road {
+  height: 6px; margin: 6px -26px 0; border-radius: 3px;
+  background: repeating-linear-gradient(90deg, rgba(255,200,61,.75) 0 34px, transparent 34px 64px);
+  animation: road 1s linear infinite;
+}
+@keyframes road { to { background-position: -64px 0; } }
+@keyframes truckBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-2px); } }
+.tir__chip {
+  position: absolute; display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; border-radius: 14px;
+  font-size: 13.5px; font-weight: 700; background: rgba(16,22,42,.92); border: 1px solid var(--border); box-shadow: var(--shadow);
+  backdrop-filter: blur(10px); animation: bob 6s ease-in-out infinite;
+}
+.tir__chip .ico { width: 18px; height: 18px; color: var(--green); }
+.tir__chip--1 { top: 0; left: 6%; }
+.tir__chip--2 { top: 8px; right: 0; animation-delay: 1s; }
+.tir__chip--2 .ico, .tir__chip--3 .ico { color: var(--accent); }
+.tir__chip--3 { bottom: 0; left: 30%; animation-delay: 2s; }
+
+.tir__benefits { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 70px; }
+.tir-benefit { padding: 26px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.tir-benefit__ico {
+  display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(255,200,61,.25), rgba(255,159,28,.08)); color: var(--accent); border: 1px solid rgba(255,200,61,.25);
+}
+.tir-benefit h3 { font-size: 17px; }
+.tir-benefit p { color: var(--muted); font-size: 14.5px; margin: 0; }
+
+.tir__steps { margin-top: 70px; }
+.tir__steps-title { text-align: center; font-size: 26px; margin-bottom: 36px; }
+.tir__steps ol { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; position: relative; }
+.tir__steps ol::before {
+  content: ""; position: absolute; top: 25px; left: 8%; right: 8%; height: 4px; border-radius: 2px;
+  background: repeating-linear-gradient(90deg, rgba(255,200,61,.6) 0 18px, transparent 18px 30px);
+}
+.tir__steps li { text-align: center; position: relative; }
+.tir__steps li span {
+  display: grid; place-items: center; width: 54px; height: 54px; margin: 0 auto 14px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1a1203; font-weight: 800; font-size: 19px;
+  box-shadow: 0 0 0 6px var(--bg), 0 10px 30px -8px rgba(255,159,28,.6); position: relative;
+}
+.tir__steps li b { display: block; margin-bottom: 4px; }
+.tir__steps li p { color: var(--muted); font-size: 14px; margin: 0; }
+
+.tir__info { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 64px; }
+.tir-box { padding: 32px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.tir-box--accent { background: linear-gradient(160deg, rgba(255,200,61,.1), rgba(255,255,255,.02) 60%); border-color: rgba(255,200,61,.35); }
+.tir-box h3 { font-size: 21px; margin-bottom: 18px; }
+.tir-box ul { display: grid; gap: 12px; }
+.tir-box li { display: flex; gap: 10px; font-size: 15px; }
+.tir-box .ico { color: var(--green); width: 18px; height: 18px; margin-top: 3px; }
+.tir-box--accent .ico { color: var(--accent); }
+
+.tir__cta {
+  margin-top: 40px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap;
+  padding: 30px 36px; border-radius: var(--radius);
+  background: linear-gradient(120deg, rgba(255,200,61,.18), rgba(255,159,28,.06)); border: 1px solid rgba(255,200,61,.4);
+}
+.tir__cta h3 { font-size: 22px; margin-bottom: 4px; }
+.tir__cta p { color: var(--muted); margin: 0; }
+
+.service--hot { border-color: rgba(255,159,28,.5); background: linear-gradient(165deg, rgba(255,200,61,.14), rgba(255,255,255,.03) 65%); }
+.service__hot {
+  position: absolute; top: 18px; right: 18px; font-size: 11.5px; font-weight: 800; padding: 4px 10px; border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #1a1203;
+}
+
+@media (max-width: 1080px) {
+  .tir__top, .tir__info { grid-template-columns: 1fr; }
+  .tir__visual { max-width: 560px; width: 100%; margin: 0 auto; }
+  .tir__benefits { grid-template-columns: repeat(2, 1fr); }
+  .tir__steps ol { grid-template-columns: repeat(3, 1fr); row-gap: 30px; }
+  .tir__steps ol::before { display: none; }
+}
+@media (max-width: 600px) {
+  .tir__benefits { grid-template-columns: 1fr; }
+  .tir__steps ol { grid-template-columns: 1fr 1fr; }
+  .tir__chip { font-size: 12px; padding: 8px 11px; }
+  .tir__chip--3 { left: 20%; }
+  .tir-box, .tir__cta { padding: 26px 22px; }
+}
